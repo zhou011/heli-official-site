@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fffaf7" />
+    <meta name="description" content="河狸是面向小红书卖家与创作者的 Chrome 内容工作台，集参考提取、文案创作、图片生成、评论互动与内容插入于一体。" />
+    <meta name="keywords" content="河狸,小红书工具,小红书卖家,内容创作,AI 文案,AI 图片,Chrome 扩展" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content="河狸｜小红书卖家与创作者的内容工作台" />
+    <meta property="og:description" content="从灵感参考到文案与图片，在一个工作台里完成内容生产。" />
+    <meta property="og:image" content="/logo.png" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <title>河狸｜小红书卖家与创作者的内容工作台</title>
+  </head>
+  <body>
+    <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3Z" /><path d="m19 16 .7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7L19 16Z" /></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z" /><path d="M14 3v6h6M8 13h8M8 17h5" /></symbol>
+      <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" /><circle cx="8.5" cy="8.5" r="1.5" /><path d="m21 15-5-5L5 21" /></symbol>
+      <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z" /><path d="M8 9h8M8 13h5" /></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z" /><path d="m3 12 9 5 9-5M3 17l9 5 9-5" /></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1a1.7 1.7 0 0 0 1.9.3A1.7 1.7 0 0 0 10 3v-.2h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z" /></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /><path d="m9 12 2 2 4-4" /></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14" /></symbol>
+      <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9 5 3h14l2 6M5 13v8h14v-8" /><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M9 21v-6h6v6" /></symbol>
+      <symbol id="i-pen" viewBox="0 0 24 24"><path d="m12 19 7-7 2 2-7 7-4 1 2-3Z" /><path d="m18 13-7-7-8 2-1 7 7-7M14 2l8 8" /></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /></symbol>
+      <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z" /></symbol>
+      <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1" /></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3.3-.4 6.8-1.6 6.8-7.4A5.8 5.8 0 0 0 19.3 3 5.4 5.4 0 0 0 19.1 0S17.9-.4 15 1.5a13.4 13.4 0 0 0-7 0C5.1-.4 3.9 0 3.9 0a5.4 5.4 0 0 0-.2 3A5.8 5.8 0 0 0 2.2 7c0 5.8 3.5 7 6.8 7.4A4.8 4.8 0 0 0 8 18v4M8 19c-3 .9-3-1.5-4-2" /></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+    </svg>
+
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
+    <header class="site-header" data-header>
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="河狸首页">
+          <img src="/logo.png" width="42" height="42" alt="河狸 Logo" />
+          <span class="brand-name">河狸</span>
+          <span class="brand-tag">内容工作台</span>
+        </a>
+        <nav class="desktop-nav" aria-label="主导航">
+          <a href="#features">功能</a>
+          <a href="#workflow">工作流</a>
+          <a href="#audiences">适用人群</a>
+          <a href="#pricing">价格</a>
+          <a href="#faq">常见问题</a>
+        </nav>
+        <div class="header-actions">
+          <a class="icon-link desktop-only" data-github-link href="https://github.com/zhou011/xhs-tools" target="_blank" rel="noopener noreferrer" aria-label="查看 GitHub 仓库">
+            <svg class="icon"><use href="#i-github" /></svg>
+          </a>
+          <a class="button button-small desktop-only" data-purchase-link href="https://github.com/zhou011/xhs-tools">获取河狸<svg class="icon"><use href="#i-arrow" /></svg></a>
+          <button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="打开导航菜单" data-menu-button>
+            <svg class="icon menu-icon"><use href="#i-menu" /></svg>
+            <svg class="icon close-icon"><use href="#i-close" /></svg>
+          </button>
+        </div>
+      </div>
+      <nav class="mobile-nav" id="mobile-nav" aria-label="移动端导航" data-mobile-nav>
+        <a href="#features">功能</a><a href="#workflow">工作流</a><a href="#audiences">适用人群</a><a href="#pricing">价格</a><a href="#faq">常见问题</a>
+        <a data-github-link href="https://github.com/zhou011/xhs-tools" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+        <a class="button" data-purchase-link href="https://github.com/zhou011/xhs-tools">立即获取河狸</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="hero-glow hero-glow-one"></div><div class="hero-glow hero-glow-two"></div>
+        <div class="container hero-grid">
+          <div class="hero-copy" data-reveal>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>为小红书卖家与创作者而生</div>
+            <h1>把零散的灵感，<br /><span>做成可发布的内容。</span></h1>
+            <p class="hero-lead">河狸是一款 Chrome 内容工作台。从参考提取、文案创作，到图片生成、评论互动与一键插入，让你少切工具，多做内容。</p>
+            <div class="hero-actions">
+              <a class="button button-large" data-purchase-link href="https://github.com/zhou011/xhs-tools">立即获取河狸<svg class="icon"><use href="#i-arrow" /></svg></a>
+              <a class="button button-large button-ghost" href="#features">看看它能做什么</a>
+            </div>
+            <ul class="hero-assurances" aria-label="产品特点">
+              <li><svg class="icon"><use href="#i-check" /></svg>Chrome 88+</li>
+              <li><svg class="icon"><use href="#i-check" /></svg>配置保存在本地</li>
+              <li><svg class="icon"><use href="#i-check" /></svg>支持自定义模型接口</li>
+            </ul>
+          </div>
+
+          <div class="hero-product" data-reveal>
+            <div class="product-orbit orbit-one"></div><div class="product-orbit orbit-two"></div>
+            <div class="studio-window">
+              <div class="studio-topbar">
+                <div class="window-dots"><span></span><span></span><span></span></div>
+                <span class="studio-caption">HELI WORKBENCH</span>
+                <span class="studio-version">v1.8.3</span>
+              </div>
+              <div class="studio-heading">
+                <div class="studio-brand"><img src="/logo.png" width="30" height="30" alt="" /><strong>河狸</strong></div>
+                <span class="detect-pill"><span></span>已识别小红书页面</span>
+              </div>
+              <div class="studio-tabs"><span class="active">图片创作</span><span>文案创作</span><span>评论助手</span><span>编辑提示词</span></div>
+              <div class="studio-content">
+                <div class="reference-head"><span>参考图片</span><small>图片 1–4 · 有序引用</small></div>
+                <div class="reference-row">
+                  <div class="product-art art-coral"><span class="bottle"></span><span class="art-label">YOUR<br />BRAND</span></div>
+                  <div class="product-art art-cream"><span class="jar"></span><span class="leaf leaf-one"></span><span class="leaf leaf-two"></span></div>
+                  <div class="product-art art-dark"><span>3:4</span><small>产品海报</small></div>
+                  <div class="add-reference">+<small>添加</small></div>
+                </div>
+                <div class="prompt-box"><span>把图片 2 的配色用到图片 1，突出产品质感，画面简洁自然……</span><small>58 / 1000</small></div>
+                <div class="option-row"><span>奶油 Ins 风<svg class="icon"><use href="#i-chevron" /></svg></span><span>3:4<svg class="icon"><use href="#i-chevron" /></svg></span></div>
+                <div class="generate-button"><svg class="icon"><use href="#i-spark" /></svg>生成图片</div>
+                <div class="task-status"><span><i></i>2 个任务并行创作中</span><small>自动排队 · 本地保存</small></div>
+              </div>
+            </div>
+            <div class="floating-note floating-note-top"><svg class="icon"><use href="#i-file" /></svg><span><strong>文案已生成</strong><small>一键插入编辑器</small></span></div>
+            <div class="floating-note floating-note-bottom"><span class="floating-check"><svg class="icon"><use href="#i-check" /></svg></span><span><strong>图片创作完成</strong><small>已保存到「河狸图片」</small></span></div>
+            <span class="preview-label">产品界面示意</span>
+          </div>
+        </div>
+        <div class="container capability-strip" data-reveal>
+          <div><strong>4</strong><span>个内容平台</span></div>
+          <div><strong>2</strong><span>种图片创作模式</span></div>
+          <div><strong>4</strong><span>张有序参考图</span></div>
+          <div><strong>2</strong><span>路并行生成</span></div>
+        </div>
+      </section>
+
+      <section class="platform-line" aria-label="支持平台">
+        <div class="container platform-inner">
+          <span class="platform-label">灵感与发布流程，覆盖你熟悉的平台</span>
+          <div class="platform-list"><span class="platform-xhs">小红书</span><span>X</span><span>微信公众号</span><span>头条号</span></div>
+        </div>
+      </section>
+
+      <section class="section value-section">
+        <div class="container">
+          <div class="section-heading centered" data-reveal>
+            <span class="section-kicker">WHY HELI</span>
+            <h2>不是又一个 AI 输入框，<br />而是贴着发布流程的工作台</h2>
+            <p>真正耗时的，从来不只是生成一段文字，而是在参考、创作、素材和发布之间反复切换。</p>
+          </div>
+          <div class="value-grid">
+            <article class="value-card" data-reveal><span class="value-number">01</span><svg class="feature-icon"><use href="#i-target" /></svg><h3>从真实参考开始</h3><p>直接读取当前页面的笔记、博文或文章，把选题、结构和产品信息带进创作过程。</p></article>
+            <article class="value-card" data-reveal><span class="value-number">02</span><svg class="feature-icon"><use href="#i-layers" /></svg><h3>文与图一起完成</h3><p>文案与图片不再分散在不同工具里。围绕同一个内容目标，连续完成整条生产链路。</p></article>
+            <article class="value-card" data-reveal><span class="value-number">03</span><svg class="feature-icon"><use href="#i-zap" /></svg><h3>结果直接走到发布</h3><p>标题、正文、话题可复制，也能插入支持的编辑器；图片支持下载与批量保存。</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section features-section" id="features">
+        <div class="container">
+          <div class="section-heading split-heading" data-reveal>
+            <div><span class="section-kicker">CORE FEATURES</span><h2>一个侧边栏，<br />装下内容生产的关键环节</h2></div>
+            <p>面向日常高频创作，不做复杂项目管理系统。打开网页，就能开始。</p>
+          </div>
+          <div class="bento-grid">
+            <article class="feature-card feature-copy" data-reveal>
+              <div class="feature-card-head"><span class="feature-icon-wrap coral"><svg class="feature-icon"><use href="#i-file" /></svg></span><span class="feature-tag">文案创作</span></div>
+              <h3>让参考内容，长成你的原创表达</h3>
+              <p>提取小红书笔记、X 博文与公众号文章，结合产品信息和提示词生成标题、正文与话题，还能继续提出修改意见。</p>
+              <div class="copy-demo">
+                <div class="copy-source"><span>参考结构</span><i></i><i></i><i class="short"></i></div>
+                <svg class="icon"><use href="#i-arrow" /></svg>
+                <div class="copy-result"><span>你的新笔记</span><strong>把产品卖点，写成用户愿意读的内容</strong><div><em>#好物分享</em><em>#真实体验</em></div></div>
+              </div>
+              <ul class="inline-checks"><li><svg class="icon"><use href="#i-check" /></svg>双创作模式</li><li><svg class="icon"><use href="#i-check" /></svg>产品信息库</li><li><svg class="icon"><use href="#i-check" /></svg>正文微调</li></ul>
+            </article>
+
+            <article class="feature-card feature-image" data-reveal>
+              <div class="feature-card-head"><span class="feature-icon-wrap orange"><svg class="feature-icon"><use href="#i-image" /></svg></span><span class="feature-tag">图片创作</span></div>
+              <h3>文生图与图生图，都能连续创作</h3>
+              <p>最多组合 4 张有序参考图，用自然语言说明图片关系；多任务自动排队，结果可下载。</p>
+              <div class="image-demo">
+                <div class="demo-shot shot-one"><span>图片 1</span><div class="demo-bottle"></div></div>
+                <div class="demo-shot shot-two"><span>图片 2</span><div class="demo-shadow"></div></div>
+                <div class="demo-shot shot-three"><svg class="icon"><use href="#i-spark" /></svg><span>生成结果</span></div>
+              </div>
+              <div class="demo-meta"><span>6 种图片比例</span><span>2 路并行</span><span>批量下载</span></div>
+            </article>
+
+            <article class="feature-card feature-comment" data-reveal>
+              <div class="feature-card-head"><span class="feature-icon-wrap pink"><svg class="feature-icon"><use href="#i-message" /></svg></span><span class="feature-tag">评论助手</span></div>
+              <h3>评论不再停在输入框前</h3>
+              <p>根据笔记内容生成自然短评，可预设语气与字数要求，并一键填入评论框。</p>
+              <div class="comment-bubble"><span class="comment-avatar"></span><div><strong>这个思路很适合新手，步骤讲得也很清楚</strong><small>自然真诚 · 紧扣笔记</small></div></div>
+            </article>
+
+            <article class="feature-card feature-prompt" data-reveal>
+              <div class="feature-card-head"><span class="feature-icon-wrap violet"><svg class="feature-icon"><use href="#i-settings" /></svg></span><span class="feature-tag">创作偏好</span></div>
+              <h3>把好用提示词，沉淀成自己的模板</h3>
+              <p>笔记要求、产品信息与评论风格都能独立管理。常用表达一次保存，后续直接复用。</p>
+              <div class="preset-list"><span><i></i>真实体验感<small>默认</small></span><span><i></i>突出产品卖点<small>创作</small></span><span><i></i>友好自然<small>评论</small></span></div>
+            </article>
+
+            <article class="feature-card feature-platform" data-reveal>
+              <div class="feature-card-head"><span class="feature-icon-wrap green"><svg class="feature-icon"><use href="#i-layers" /></svg></span><span class="feature-tag">多平台灵感</span></div>
+              <h3>看到好内容，随时进入创作状态</h3>
+              <p>自动识别当前网页平台。小红书支持提取与插入，X 和公众号支持内容提取，头条号支持内容插入。</p>
+              <div class="mini-platforms"><span>小红书</span><span>X</span><span>微信</span><span>头条</span></div>
+            </article>
+
+            <article class="feature-card feature-local" data-reveal>
+              <div class="feature-card-head"><span class="feature-icon-wrap blue"><svg class="feature-icon"><use href="#i-shield" /></svg></span><span class="feature-tag">本地配置</span></div>
+              <h3>模型选择权与配置，都在你手里</h3>
+              <p>语言模型支持 OpenAI、DeepSeek 与火山方舟兼容接口；图片模型支持 Grsai 与火山方舟。API 配置保存在浏览器本地。</p>
+              <div class="local-status"><span><i></i>API 配置已保存</span><svg class="icon"><use href="#i-shield" /></svg></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section workflow-section" id="workflow">
+        <div class="container">
+          <div class="section-heading centered light" data-reveal><span class="section-kicker">WORKFLOW</span><h2>三步，把想法推进到发布</h2><p>不学习复杂系统，沿用你已有的内容创作习惯。</p></div>
+          <div class="workflow-grid">
+            <article class="workflow-step" data-reveal><div class="step-top"><span>01</span><svg class="feature-icon"><use href="#i-layers" /></svg></div><h3>找到参考</h3><p>打开小红书笔记、X 博文或公众号文章，河狸自动识别平台并提取可用内容。</p><small>打开页面 → 点击提取</small></article>
+            <article class="workflow-step" data-reveal><div class="step-top"><span>02</span><svg class="feature-icon"><use href="#i-spark" /></svg></div><h3>完成创作</h3><p>选择产品、提示词与图片素材，生成文案和图片；不满意就继续调整。</p><small>选择要求 → 连续生成</small></article>
+            <article class="workflow-step" data-reveal><div class="step-top"><span>03</span><svg class="feature-icon"><use href="#i-download" /></svg></div><h3>保存与发布</h3><p>复制或插入文案，下载图片；需要互动时，再用评论助手生成自然评论。</p><small>一键插入 → 下载使用</small></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section audiences-section" id="audiences">
+        <div class="container">
+          <div class="section-heading split-heading" data-reveal><div><span class="section-kicker">MADE FOR YOU</span><h2>为需要持续产出的人，<br />减少每一步阻力</h2></div><p>不论卖产品还是经营账号，都能把精力留给判断与创意。</p></div>
+          <div class="audience-grid">
+            <article class="audience-card" data-reveal><div class="audience-icon"><svg class="feature-icon"><use href="#i-store" /></svg></div><span class="audience-index">01 / SELLERS</span><h3>小红书卖家</h3><p>把产品卖点转成真实、易读的种草内容，并快速准备配套图片。</p><ul><li><svg class="icon"><use href="#i-check" /></svg>围绕产品信息创作笔记</li><li><svg class="icon"><use href="#i-check" /></svg>参考优质内容结构与表达</li><li><svg class="icon"><use href="#i-check" /></svg>生成产品场景与风格图片</li></ul></article>
+            <article class="audience-card featured" data-reveal><div class="audience-icon"><svg class="feature-icon"><use href="#i-pen" /></svg></div><span class="audience-index">02 / CREATORS</span><h3>内容创作者</h3><p>缩短从选题参考到文案、配图与互动之间的距离，保持稳定输出。</p><ul><li><svg class="icon"><use href="#i-check" /></svg>多平台收集创作参考</li><li><svg class="icon"><use href="#i-check" /></svg>沉淀个人提示词模板</li><li><svg class="icon"><use href="#i-check" /></svg>文图任务连续推进</li></ul></article>
+            <article class="audience-card" data-reveal><div class="audience-icon"><svg class="feature-icon"><use href="#i-users" /></svg></div><span class="audience-index">03 / SMALL TEAMS</span><h3>一人团队与小团队</h3><p>用轻量工具串起高频动作，不为简单内容生产背负复杂协作系统。</p><ul><li><svg class="icon"><use href="#i-check" /></svg>统一常用创作要求</li><li><svg class="icon"><use href="#i-check" /></svg>多图任务并行与排队</li><li><svg class="icon"><use href="#i-check" /></svg>结果快速复制与下载</li></ul></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section pricing-section" id="pricing">
+        <div class="container">
+          <div class="section-heading centered light" data-reveal><span class="section-kicker">SIMPLE PRICING</span><h2>一个版本，包含完整创作流程</h2><p>把预算留给真正需要的内容，而不是复杂的套餐选择题。</p></div>
+          <div class="pricing-card" data-reveal>
+            <div class="pricing-info">
+              <span class="pricing-plan">河狸 · 创作者版</span>
+              <h3>从参考到发布，<br />一个工作台就够了。</h3>
+              <ul class="pricing-features">
+                <li><svg class="icon"><use href="#i-check" /></svg>文案创作、微调与内容插入</li><li><svg class="icon"><use href="#i-check" /></svg>文生图、图生图与有序参考图</li><li><svg class="icon"><use href="#i-check" /></svg>多任务并行、排队与批量下载</li><li><svg class="icon"><use href="#i-check" /></svg>评论助手与自定义评论风格</li><li><svg class="icon"><use href="#i-check" /></svg>提示词模板与产品信息管理</li><li><svg class="icon"><use href="#i-check" /></svg>多平台内容参考提取</li>
+              </ul>
+            </div>
+            <div class="pricing-action">
+              <span class="price-badge" data-price-badge>首发特惠</span>
+              <div class="original-price">原价 <del>¥<span data-price-original>199</span></del></div>
+              <div class="current-price"><span class="currency">¥</span><strong data-price-current>99</strong></div>
+              <span class="price-caption">当前获取价</span>
+              <a class="button button-large button-block" data-purchase-link href="https://github.com/zhou011/xhs-tools">立即获取河狸<svg class="icon"><use href="#i-arrow" /></svg></a>
+              <a class="text-link" data-github-link href="https://github.com/zhou011/xhs-tools" target="_blank" rel="noopener noreferrer">查看 GitHub 项目<svg class="icon"><use href="#i-arrow" /></svg></a>
+              <p class="pricing-note">以上为软件获取价格，不含第三方模型 API 调用费用。具体授权与交付内容以获取页说明为准。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section faq-section" id="faq">
+        <div class="container faq-layout">
+          <div class="section-heading" data-reveal><span class="section-kicker">FAQ</span><h2>开始之前，<br />你可能还想知道</h2><p>更多技术细节与使用说明，可在 GitHub 项目中查看。</p><a class="text-link" data-github-link href="https://github.com/zhou011/xhs-tools" target="_blank" rel="noopener noreferrer">访问项目仓库<svg class="icon"><use href="#i-arrow" /></svg></a></div>
+          <div class="faq-list" data-reveal>
+            <details open><summary>河狸是小红书官方工具吗？<svg class="icon"><use href="#i-chevron" /></svg></summary><p>不是。河狸是独立第三方 Chrome 扩展，与小红书、X、微信、头条号平台无隶属关系。使用时请遵守各平台规则与原创内容规范。</p></details>
+            <details><summary>开始前需要准备什么？<svg class="icon"><use href="#i-chevron" /></svg></summary><p>需要 Chrome 88 或更高版本，以及你自行选择的语言模型、图片模型 API Key。扩展内分别提供配置入口。</p></details>
+            <details><summary>不同平台分别支持哪些能力？<svg class="icon"><use href="#i-chevron" /></svg></summary><p>小红书支持内容提取、文案创作、评论与内容插入；X 和微信公众号支持内容提取与创作；头条号支持内容插入。页面结构变化可能影响提取与插入能力。</p></details>
+            <details><summary>API 配置和创作内容会上传到哪里？<svg class="icon"><use href="#i-chevron" /></svg></summary><p>API 配置保存在浏览器本地。进行 AI 创作时，必要的内容会发送给你自行配置的模型服务商；河狸官网不接收这些内容。请同时了解所选服务商的隐私与计费规则。</p></details>
+            <details><summary>价格包含模型 API 调用费用吗？<svg class="icon"><use href="#i-chevron" /></svg></summary><p>不包含。页面展示的是软件获取价格，模型调用费用由你与所选 API 服务商另行结算。不同模型的价格与可用性以服务商说明为准。</p></details>
+            <details><summary>可以在手机上使用吗？<svg class="icon"><use href="#i-chevron" /></svg></summary><p>当前形态是桌面端 Chrome 扩展，建议使用桌面版 Chrome。移动端浏览器对扩展与侧边面板的支持情况不同，暂不作为推荐使用环境。</p></details>
+          </div>
+        </div>
+      </section>
+
+      <section class="final-section">
+        <div class="container final-card" data-reveal>
+          <div class="final-decoration"><span></span><span></span><span></span></div>
+          <img src="/logo.png" width="64" height="64" alt="河狸 Logo" />
+          <span class="section-kicker">START CREATING</span>
+          <h2>下一篇内容，<br />从一个更顺手的工作台开始。</h2>
+          <p>把参考、文案、图片和互动串起来，让好想法更快落地。</p>
+          <a class="button button-large" data-purchase-link href="https://github.com/zhou011/xhs-tools">立即获取河狸<svg class="icon"><use href="#i-arrow" /></svg></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-main">
+        <div class="footer-brand"><a class="brand" href="#top"><img src="/logo.png" width="40" height="40" alt="" /><span class="brand-name">河狸</span></a><p>把灵感，搭成作品。</p></div>
+        <div class="footer-links"><div><strong>产品</strong><a href="#features">核心功能</a><a href="#workflow">使用流程</a><a href="#pricing">价格</a></div><div><strong>了解</strong><a href="#audiences">适用人群</a><a href="#faq">常见问题</a><a data-github-link href="https://github.com/zhou011/xhs-tools" target="_blank" rel="noopener noreferrer">GitHub</a></div></div>
+      </div>
+      <div class="container footer-bottom"><span>© <span data-current-year>2026</span> 河狸. All rights reserved.</span><p>河狸为独立创作工具，与所列内容平台无隶属关系。请遵守平台规则，尊重原创与知识产权。</p></div>
+    </footer>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

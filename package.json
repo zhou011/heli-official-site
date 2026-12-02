@@ -1,0 +1,19 @@
+{
+  "name": "heli-official-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "河狸官方首页，面向小红书卖家与创作者，适配 EdgeOne Makers。",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js"
+  },
+  "devDependencies": {
+    "vite": "^6.3.5"
+  },
+  "engines": {
+    "node": ">=20.18.0"
+  }
+}
