@@ -2,8 +2,9 @@ export const DEFAULT_CONFIG = Object.freeze({
   originalPrice: 199,
   currentPrice: 99,
   priceBadge: '首发特惠',
-  purchaseUrl: 'https://github.com/zhou011/xhs-tools',
-  githubUrl: 'https://github.com/zhou011/xhs-tools',
+  purchaseUrl: '',
+  qrcodeImage: '/qrcode-placeholder.svg',
+  wechatHint: '微信扫码，添加后获取河狸',
 });
 
 export function parsePrice(value, fallback) {
@@ -35,9 +36,21 @@ export function safeUrl(value, fallback) {
   }
 }
 
-function cleanLabel(value, fallback) {
+export function safeImage(value, fallback) {
+  const candidate = String(value || '').trim();
+  if (/^\/[\w\-./]+\.(png|jpe?g|svg|webp)$/i.test(candidate)) return candidate;
+
+  try {
+    const url = new URL(candidate);
+    return ['http:', 'https:'].includes(url.protocol) ? url.href : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function cleanLabel(value, fallback, max = 24) {
   const label = String(value || '').trim();
-  return label ? label.slice(0, 24) : fallback;
+  return label ? label.slice(0, max) : fallback;
 }
 
 export function getSiteConfig(env = {}) {
@@ -46,6 +59,7 @@ export function getSiteConfig(env = {}) {
     currentPrice: parsePrice(env.VITE_PRICE_CURRENT, DEFAULT_CONFIG.currentPrice),
     priceBadge: cleanLabel(env.VITE_PRICE_BADGE, DEFAULT_CONFIG.priceBadge),
     purchaseUrl: safeUrl(env.VITE_PURCHASE_URL, DEFAULT_CONFIG.purchaseUrl),
-    githubUrl: safeUrl(env.VITE_GITHUB_URL, DEFAULT_CONFIG.githubUrl),
+    qrcodeImage: safeImage(env.VITE_QRCODE_IMAGE, DEFAULT_CONFIG.qrcodeImage),
+    wechatHint: cleanLabel(env.VITE_WECHAT_HINT, DEFAULT_CONFIG.wechatHint, 40),
   };
 }

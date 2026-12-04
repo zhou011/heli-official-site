@@ -32,7 +32,6 @@
       <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /></symbol>
       <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z" /></symbol>
       <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1" /></symbol>
-      <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3.3-.4 6.8-1.6 6.8-7.4A5.8 5.8 0 0 0 19.3 3 5.4 5.4 0 0 0 19.1 0S17.9-.4 15 1.5a13.4 13.4 0 0 0-7 0C5.1-.4 3.9 0 3.9 0a5.4 5.4 0 0 0-.2 3A5.8 5.8 0 0 0 2.2 7c0 5.8 3.5 7 6.8 7.4A4.8 4.8 0 0 0 8 18v4M8 19c-3 .9-3-1.5-4-2" /></symbol>
       <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></symbol>
       <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></symbol>
       <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
@@ -55,10 +54,7 @@
           <a href="#faq">常见问题</a>
         </nav>
         <div class="header-actions">
-          <a class="icon-link desktop-only" data-github-link href="https://github.com/zhou011/xhs-tools" target="_blank" rel="noopener noreferrer" aria-label="查看 GitHub 仓库">
-            <svg class="icon"><use href="#i-github" /></svg>
-          </a>
-          <a class="button button-small desktop-only" data-purchase-link href="https://github.com/zhou011/xhs-tools">获取河狸<svg class="icon"><use href="#i-arrow" /></svg></a>
+          <button class="button button-small desktop-only" type="button" data-get-trigger>获取河狸<svg class="icon"><use href="#i-arrow" /></svg></button>
           <button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="打开导航菜单" data-menu-button>
             <svg class="icon menu-icon"><use href="#i-menu" /></svg>
             <svg class="icon close-icon"><use href="#i-close" /></svg>
@@ -67,8 +63,7 @@
       </div>
       <nav class="mobile-nav" id="mobile-nav" aria-label="移动端导航" data-mobile-nav>
         <a href="#features">功能</a><a href="#workflow">工作流</a><a href="#audiences">适用人群</a><a href="#pricing">价格</a><a href="#faq">常见问题</a>
-        <a data-github-link href="https://github.com/zhou011/xhs-tools" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
-        <a class="button" data-purchase-link href="https://github.com/zhou011/xhs-tools">立即获取河狸</a>
+        <button class="button" type="button" data-get-trigger>立即获取河狸</button>
       </nav>
     </header>
 
@@ -81,7 +76,7 @@
             <h1>把零散的灵感，<br /><span>做成可发布的内容。</span></h1>
             <p class="hero-lead">河狸是一款 Chrome 内容工作台。从参考提取、文案创作，到图片生成、评论互动与一键插入，让你少切工具，多做内容。</p>
             <div class="hero-actions">
-              <a class="button button-large" data-purchase-link href="https://github.com/zhou011/xhs-tools">立即获取河狸<svg class="icon"><use href="#i-arrow" /></svg></a>
+              <button class="button button-large" type="button" data-get-trigger>立即获取河狸<svg class="icon"><use href="#i-arrow" /></svg></button>
               <a class="button button-large button-ghost" href="#features">看看它能做什么</a>
             </div>
             <ul class="hero-assurances" aria-label="产品特点">
@@ -253,9 +248,8 @@
               <div class="original-price">原价 <del>¥<span data-price-original>199</span></del></div>
               <div class="current-price"><span class="currency">¥</span><strong data-price-current>99</strong></div>
               <span class="price-caption">当前获取价</span>
-              <a class="button button-large button-block" data-purchase-link href="https://github.com/zhou011/xhs-tools">立即获取河狸<svg class="icon"><use href="#i-arrow" /></svg></a>
-              <a class="text-link" data-github-link href="https://github.com/zhou011/xhs-tools" target="_blank" rel="noopener noreferrer">查看 GitHub 项目<svg class="icon"><use href="#i-arrow" /></svg></a>
-              <p class="pricing-note">以上为软件获取价格，不含第三方模型 API 调用费用。具体授权与交付内容以获取页说明为准。</p>
+              <button class="button button-large button-block" type="button" data-get-trigger>立即获取河狸<svg class="icon"><use href="#i-arrow" /></svg></button>
+              <p class="pricing-note">以上为软件获取价格，不含第三方模型 API 调用费用。扫码后由客服说明授权与交付内容。</p>
             </div>
           </div>
         </div>
@@ -263,7 +257,7 @@
 
       <section class="section faq-section" id="faq">
         <div class="container faq-layout">
-          <div class="section-heading" data-reveal><span class="section-kicker">FAQ</span><h2>开始之前，<br />你可能还想知道</h2><p>更多技术细节与使用说明，可在 GitHub 项目中查看。</p><a class="text-link" data-github-link href="https://github.com/zhou011/xhs-tools" target="_blank" rel="noopener noreferrer">访问项目仓库<svg class="icon"><use href="#i-arrow" /></svg></a></div>
+          <div class="section-heading" data-reveal><span class="section-kicker">FAQ</span><h2>开始之前，<br />你可能还想知道</h2><p>更多使用说明，会在扫码获取后随安装包一并提供。</p></div>
           <div class="faq-list" data-reveal>
             <details open><summary>河狸是小红书官方工具吗？<svg class="icon"><use href="#i-chevron" /></svg></summary><p>不是。河狸是独立第三方 Chrome 扩展，与小红书、X、微信、头条号平台无隶属关系。使用时请遵守各平台规则与原创内容规范。</p></details>
             <details><summary>开始前需要准备什么？<svg class="icon"><use href="#i-chevron" /></svg></summary><p>需要 Chrome 88 或更高版本，以及你自行选择的语言模型、图片模型 API Key。扩展内分别提供配置入口。</p></details>
@@ -282,7 +276,7 @@
           <span class="section-kicker">START CREATING</span>
           <h2>下一篇内容，<br />从一个更顺手的工作台开始。</h2>
           <p>把参考、文案、图片和互动串起来，让好想法更快落地。</p>
-          <a class="button button-large" data-purchase-link href="https://github.com/zhou011/xhs-tools">立即获取河狸<svg class="icon"><use href="#i-arrow" /></svg></a>
+          <button class="button button-large" type="button" data-get-trigger>立即获取河狸<svg class="icon"><use href="#i-arrow" /></svg></button>
         </div>
       </section>
     </main>
@@ -290,10 +284,26 @@
     <footer class="site-footer">
       <div class="container footer-main">
         <div class="footer-brand"><a class="brand" href="#top"><img src="/logo.png" width="40" height="40" alt="" /><span class="brand-name">河狸</span></a><p>把灵感，搭成作品。</p></div>
-        <div class="footer-links"><div><strong>产品</strong><a href="#features">核心功能</a><a href="#workflow">使用流程</a><a href="#pricing">价格</a></div><div><strong>了解</strong><a href="#audiences">适用人群</a><a href="#faq">常见问题</a><a data-github-link href="https://github.com/zhou011/xhs-tools" target="_blank" rel="noopener noreferrer">GitHub</a></div></div>
+        <div class="footer-links"><div><strong>产品</strong><a href="#features">核心功能</a><a href="#workflow">使用流程</a><a href="#pricing">价格</a></div><div><strong>了解</strong><a href="#audiences">适用人群</a><a href="#faq">常见问题</a><button class="footer-get-link" type="button" data-get-trigger>扫码获取</button></div></div>
       </div>
       <div class="container footer-bottom"><span>© <span data-current-year>2026</span> 河狸. All rights reserved.</span><p>河狸为独立创作工具，与所列内容平台无隶属关系。请遵守平台规则，尊重原创与知识产权。</p></div>
     </footer>
+    <div class="get-modal" data-get-modal hidden>
+      <div class="get-modal-backdrop" data-get-close></div>
+      <div class="get-modal-panel" role="dialog" aria-modal="true" aria-labelledby="get-modal-title" tabindex="-1" data-get-panel>
+        <button class="get-modal-close" type="button" data-get-close aria-label="关闭弹窗">
+          <svg class="icon"><use href="#i-close" /></svg>
+        </button>
+        <span class="section-kicker">GET HELI</span>
+        <h2 id="get-modal-title">扫码获取河狸</h2>
+        <p class="get-modal-hint" data-wechat-hint>微信扫码，添加后获取河狸</p>
+        <div class="get-qr">
+          <img data-qrcode-image src="/qrcode-placeholder.svg" width="220" height="220" alt="获取河狸的微信二维码" />
+        </div>
+        <p class="get-qr-note" data-qrcode-note hidden>当前为占位二维码，正式上线前请替换为真实微信二维码。</p>
+        <a class="button button-block get-purchase-link" data-purchase-link href="#" target="_blank" rel="noopener noreferrer" hidden>前往购买页<svg class="icon"><use href="#i-arrow" /></svg></a>
+      </div>
+    </div>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

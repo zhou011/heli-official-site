@@ -1,5 +1,5 @@
 import './styles.css';
-import { formatPrice, getSiteConfig } from './config.js';
+import { DEFAULT_CONFIG, formatPrice, getSiteConfig } from './config.js';
 
 const config = getSiteConfig(import.meta.env);
 
@@ -12,11 +12,18 @@ for (const element of document.querySelectorAll('[data-price-current]')) {
 for (const element of document.querySelectorAll('[data-price-badge]')) {
   element.textContent = config.priceBadge;
 }
-for (const element of document.querySelectorAll('[data-purchase-link]')) {
-  element.href = config.purchaseUrl;
+for (const element of document.querySelectorAll('[data-wechat-hint]')) {
+  element.textContent = config.wechatHint;
 }
-for (const element of document.querySelectorAll('[data-github-link]')) {
-  element.href = config.githubUrl;
+for (const element of document.querySelectorAll('[data-qrcode-image]')) {
+  element.src = config.qrcodeImage;
+}
+for (const element of document.querySelectorAll('[data-qrcode-note]')) {
+  element.hidden = config.qrcodeImage !== DEFAULT_CONFIG.qrcodeImage;
+}
+for (const element of document.querySelectorAll('[data-purchase-link]')) {
+  element.hidden = !config.purchaseUrl;
+  if (config.purchaseUrl) element.href = config.purchaseUrl;
 }
 for (const element of document.querySelectorAll('[data-current-year]')) {
   element.textContent = String(new Date().getFullYear());
@@ -58,6 +65,61 @@ if (menuButton && mobileNav) {
     if (event.matches) setMenu(false);
   });
 }
+
+const getModal = document.querySelector('[data-get-modal]');
+const getPanel = document.querySelector('[data-get-panel]');
+const getTriggers = document.querySelectorAll('[data-get-trigger]');
+let lastTrigger = null;
+
+function openGetModal(trigger) {
+  if (!getModal) return;
+  lastTrigger = trigger instanceof HTMLElement ? trigger : document.activeElement;
+  getModal.hidden = false;
+  document.body.classList.add('is-modal-open');
+  getPanel?.focus();
+}
+
+function closeGetModal() {
+  if (!getModal || getModal.hidden) return;
+  getModal.hidden = true;
+  document.body.classList.remove('is-modal-open');
+  if (lastTrigger instanceof HTMLElement) lastTrigger.focus();
+  lastTrigger = null;
+}
+
+for (const trigger of getTriggers) {
+  trigger.addEventListener('click', () => {
+    setMenu(false);
+    openGetModal(trigger);
+  });
+}
+
+getModal?.addEventListener('click', (event) => {
+  if (event.target instanceof Element && event.target.closest('[data-get-close]')) {
+    closeGetModal();
+  }
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') closeGetModal();
+});
+
+getPanel?.addEventListener('keydown', (event) => {
+  if (event.key !== 'Tab') return;
+  const focusables = [...getPanel.querySelectorAll('button, a[href]')].filter(
+    (element) => !element.hasAttribute('hidden') && element.offsetParent !== null,
+  );
+  if (focusables.length === 0) return;
+  const first = focusables[0];
+  const last = focusables[focusables.length - 1];
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+});
 
 function updateHeader() {
   header?.classList.toggle('is-scrolled', window.scrollY > 12);

@@ -50,6 +50,24 @@ ul { margin: 0; padding: 0; list-style: none; }
 .text-link { display: inline-flex; align-items: center; gap: 8px; color: var(--brand); font-size: 14px; font-weight: 700; }
 .text-link .icon { width: 17px; height: 17px; }
 .text-link:hover .icon { transform: translateX(3px); }
+.button { cursor: pointer; }
+[hidden] { display: none !important; }
+body.is-modal-open { overflow: hidden; }
+
+.get-modal { position: fixed; z-index: 200; inset: 0; display: grid; place-items: center; padding: 24px; }
+.get-modal-backdrop { position: absolute; inset: 0; background: rgba(36, 27, 30, 0.46); backdrop-filter: blur(6px); }
+.get-modal-panel { position: relative; width: min(100%, 400px); max-height: calc(100vh - 48px); overflow: auto; padding: 36px 32px 32px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); box-shadow: var(--shadow-lg); text-align: center; }
+.get-modal-panel:focus { outline: none; }
+.get-modal-close { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: 10px; background: transparent; color: var(--muted); cursor: pointer; }
+.get-modal-close:hover { color: var(--ink); background: var(--cream); }
+.get-modal-panel h2 { margin: 8px 0 8px; font-size: 26px; letter-spacing: -.03em; }
+.get-modal-hint { margin: 0 0 22px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+.get-qr { width: fit-content; margin: 0 auto; padding: 14px; border: 1px solid var(--line); border-radius: 20px; background: white; box-shadow: var(--shadow-sm); }
+.get-qr img { width: 220px; height: 220px; border-radius: 10px; }
+.get-qr-note { margin: 14px 0 0; color: var(--muted-light); font-size: 11px; line-height: 1.7; }
+.get-purchase-link { margin-top: 22px; }
+.footer-get-link { padding: 0; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 12px; text-align: left; cursor: pointer; }
+.footer-get-link:hover { color: var(--brand); }
 
 .site-header { position: fixed; z-index: 100; inset: 0 0 auto; height: 76px; border-bottom: 1px solid transparent; background: rgba(255, 253, 251, 0.72); backdrop-filter: blur(18px); transition: height 180ms ease, border-color 180ms ease, background 180ms ease; }
 .site-header.is-scrolled { height: 68px; border-color: var(--line); background: rgba(255, 253, 251, 0.93); }
@@ -240,7 +258,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   .site-header[data-menu-open="true"] .menu-icon { display: none; }.site-header[data-menu-open="true"] .close-icon { display: block; }
   .mobile-nav { position: absolute; left: 0; right: 0; top: 100%; padding: 12px 24px 24px; flex-direction: column; gap: 4px; border-bottom: 1px solid var(--line); background: #fffdfb; box-shadow: 0 18px 35px rgba(60,30,35,.08); }
   .site-header[data-menu-open="true"] .mobile-nav { display: flex; }
-  .mobile-nav > a:not(.button) { padding: 12px 4px; color: var(--muted); font-size: 14px; }.mobile-nav .button { margin-top: 10px; }
+  .mobile-nav > a:not(.button) { padding: 12px 4px; color: var(--muted); font-size: 14px; }.mobile-nav .button { margin-top: 10px; width: 100%; }
   .hero { padding-top: 125px; }
   .hero-grid { grid-template-columns: 1fr; gap: 45px; }
   .hero-copy { text-align: center; }.eyebrow { margin-inline: auto; }.hero-lead { margin-inline: auto; }.hero-actions, .hero-assurances { justify-content: center; }
@@ -274,6 +292,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   .pricing-info { padding: 30px 25px; }.pricing-info h3 { font-size: 28px; }.pricing-features { grid-template-columns: 1fr; gap: 12px; }.pricing-action { padding: 32px 25px; }.current-price strong { font-size: 72px; }
   .faq-list summary { font-size: 14px; }.final-section { padding-bottom: 60px; }.final-card { width: calc(100% - 30px); padding: 52px 22px; border-radius: 24px; }.final-card h2 { font-size: 33px; }
   .footer-main { flex-direction: column; }.footer-links { gap: 70px; }.footer-bottom { flex-direction: column; }.footer-bottom p { text-align: left; }
+  .get-modal { padding: 16px; }.get-modal-panel { padding: 32px 22px 26px; border-radius: 22px; }.get-modal-panel h2 { font-size: 23px; }.get-qr img { width: 190px; height: 190px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

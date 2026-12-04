@@ -5,15 +5,18 @@ import {
   formatPrice,
   getSiteConfig,
   parsePrice,
+  safeImage,
   safeUrl,
 } from '../src/config.js';
 
-test('未配置时使用合理默认价格与入口', () => {
+test('未配置时使用合理默认价格与扫码入口', () => {
   const config = getSiteConfig();
   assert.equal(config.originalPrice, 199);
   assert.equal(config.currentPrice, 99);
   assert.equal(config.priceBadge, '首发特惠');
-  assert.equal(config.purchaseUrl, DEFAULT_CONFIG.purchaseUrl);
+  assert.equal(config.qrcodeImage, DEFAULT_CONFIG.qrcodeImage);
+  assert.equal(config.wechatHint, DEFAULT_CONFIG.wechatHint);
+  assert.equal(config.purchaseUrl, '');
 });
 
 test('原价和现价均从环境变量读取', () => {
@@ -25,6 +28,17 @@ test('原价和现价均从环境变量读取', () => {
   assert.equal(config.originalPrice, 399);
   assert.equal(config.currentPrice, 129.9);
   assert.equal(config.priceBadge, '限时优惠');
+});
+
+test('二维码与引导文案可配置', () => {
+  const config = getSiteConfig({
+    VITE_QRCODE_IMAGE: '/qrcode.png',
+    VITE_WECHAT_HINT: '扫码添加微信，备注河狸',
+    VITE_PURCHASE_URL: 'https://example.com/buy',
+  });
+  assert.equal(config.qrcodeImage, '/qrcode.png');
+  assert.equal(config.wechatHint, '扫码添加微信，备注河狸');
+  assert.equal(config.purchaseUrl, 'https://example.com/buy');
 });
 
 test('空值、负数和非数字价格安全回退', () => {
@@ -45,4 +59,12 @@ test('行动链接仅接受 http、https 或页内锚点', () => {
   assert.equal(safeUrl('#pricing', 'https://example.com'), '#pricing');
   assert.equal(safeUrl('javascript:alert(1)', '#pricing'), '#pricing');
   assert.equal(safeUrl('not a url', '#pricing'), '#pricing');
+});
+
+test('二维码地址仅接受站内图片路径或 http/https 链接', () => {
+  assert.equal(safeImage('/qrcode.png', '/fallback.svg'), '/qrcode.png');
+  assert.equal(safeImage('https://example.com/qr.webp', '/fallback.svg'), 'https://example.com/qr.webp');
+  assert.equal(safeImage('javascript:alert(1)', '/fallback.svg'), '/fallback.svg');
+  assert.equal(safeImage('qrcode.png', '/fallback.svg'), '/fallback.svg');
+  assert.equal(safeImage('/qrcode.exe', '/fallback.svg'), '/fallback.svg');
 });
