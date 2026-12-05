@@ -19,7 +19,21 @@ for (const element of document.querySelectorAll('[data-qrcode-image]')) {
   element.src = config.qrcodeImage;
 }
 for (const element of document.querySelectorAll('[data-qrcode-note]')) {
-  element.hidden = config.qrcodeImage !== DEFAULT_CONFIG.qrcodeImage;
+  element.hidden = true;
+}
+
+// 还没配真实二维码时：整块隐藏，弹窗只保留「即将上线」的说明，避免线上露出占位图
+const hasRealQrcode = config.qrcodeImage !== DEFAULT_CONFIG.qrcodeImage;
+if (!hasRealQrcode) {
+  for (const element of document.querySelectorAll('.get-qr')) {
+    element.hidden = true;
+  }
+  for (const element of document.querySelectorAll('[data-wechat-hint]')) {
+    element.textContent = '微信二维码即将上线';
+  }
+  for (const element of document.querySelectorAll('#get-modal-title')) {
+    element.textContent = '获取河狸';
+  }
 }
 for (const element of document.querySelectorAll('[data-purchase-link]')) {
   element.hidden = !config.purchaseUrl;

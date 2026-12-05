@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fffaf7" />
+    <meta
+      name="description"
+      content="河狸使用说明：安装与 API 配置、图片创作的图生图与文生图、文案创作的提取与插入、评论助手、编辑提示词，以及常见问题排查。"
+    />
+    <meta name="keywords" content="河狸使用说明,小红书工具教程,Chrome 扩展安装,AI 图片生成,文案创作" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content="河狸使用说明｜从安装到出图出文" />
+    <meta property="og:description" content="4 个模块、8 张界面截图，把河狸从安装到日常使用讲清楚。" />
+    <meta property="og:image" content="/logo.png" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <title>河狸使用说明｜安装、配置与 4 个模块的用法</title>
+  </head>
+  <body>
+    <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+    </svg>
+
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
+    <header class="site-header" data-header>
+      <div class="container header-inner">
+        <a class="brand" href="/" aria-label="河狸首页">
+          <img src="/logo.png" width="42" height="42" alt="河狸 Logo" />
+          <span class="brand-name">河狸</span>
+          <span class="brand-tag">内容工作台</span>
+        </a>
+        <nav class="desktop-nav" aria-label="主导航">
+          <a href="/#features">功能</a>
+          <a href="/guide.html" aria-current="page">使用说明</a>
+          <a href="/#workflow">工作流</a>
+          <a href="/#audiences">适用人群</a>
+          <a href="/#pricing">价格</a>
+          <a href="/#faq">常见问题</a>
+        </nav>
+        <div class="header-actions">
+          <button class="button button-small desktop-only" type="button" data-get-trigger>
+            获取河狸<svg class="icon"><use href="#i-arrow" /></svg>
+          </button>
+          <button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="打开导航菜单" data-menu-button>
+            <svg class="icon menu-icon"><use href="#i-menu" /></svg>
+            <svg class="icon close-icon"><use href="#i-close" /></svg>
+          </button>
+        </div>
+      </div>
+      <nav class="mobile-nav" id="mobile-nav" aria-label="移动端导航" data-mobile-nav>
+        <a href="/#features">功能</a>
+        <a href="/guide.html">使用说明</a>
+        <a href="/#workflow">工作流</a>
+        <a href="/#audiences">适用人群</a>
+        <a href="/#pricing">价格</a>
+        <a href="/#faq">常见问题</a>
+        <button class="button" type="button" data-get-trigger>立即获取河狸</button>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="guide-hero">
+        <div class="container">
+          <nav class="guide-breadcrumb" aria-label="面包屑">
+            <a href="/">首页</a><span class="sep">/</span><span>使用说明</span>
+          </nav>
+          <h1>河狸使用说明<br /><span>从安装到出图出文</span></h1>
+          <p class="guide-lead">
+            这篇说明按你实际会走的顺序写：装好、配好 Key，然后依次是图片创作、文案创作、评论助手和提示词管理。
+            每一节都配了真实界面截图，照着点就行。
+          </p>
+          <div class="guide-meta">
+            <span class="is-accent">适用版本 v2.0.0</span>
+            <span>更新于 2026 年 12 月</span>
+            <span>全文约 15 分钟</span>
+            <span>Chrome 88+</span>
+          </div>
+          <div class="guide-quick" aria-label="快速跳转">
+            <a href="#install">装好扩展</a>
+            <a href="#api">配 Key</a>
+            <a href="#image">图片创作</a>
+            <a href="#copy">文案创作</a>
+            <a href="#comment">评论助手</a>
+            <a href="#faq">遇到问题</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="guide-body">
+        <div class="container guide-layout">
+          <aside class="guide-toc" aria-label="目录">
+            <span class="guide-toc-title">目录</span>
+            <nav>
+              <ol>
+                <li><a href="#start">01 · 快速上手</a></li>
+                <li class="toc-sub"><a href="#install">安装扩展</a></li>
+                <li class="toc-sub"><a href="#api">配置 API Key</a></li>
+                <li><a href="#image">02 · 图片创作</a></li>
+                <li class="toc-sub"><a href="#image-ui">界面与操作</a></li>
+                <li class="toc-sub"><a href="#image-style">风格与比例</a></li>
+                <li class="toc-sub"><a href="#image-records">记录与保存</a></li>
+                <li><a href="#copy">03 · 文案创作</a></li>
+                <li class="toc-sub"><a href="#copy-extract">提取参考</a></li>
+                <li class="toc-sub"><a href="#copy-mode">改写与创作</a></li>
+                <li class="toc-sub"><a href="#copy-output">结果与插入</a></li>
+                <li><a href="#comment">04 · 评论助手</a></li>
+                <li><a href="#prompts">05 · 编辑提示词</a></li>
+                <li><a href="#faq">06 · 常见问题</a></li>
+              </ol>
+            </nav>
+            <div class="guide-toc-foot">
+              <button class="button button-small button-block" type="button" data-get-trigger>获取河狸</button>
+            </div>
+          </aside>
+
+          <div class="guide-main">
+            <!-- ============ 01 ============ -->
+            <section class="guide-section" id="start">
+              <div class="guide-section-head">
+                <span class="guide-section-num">01</span>
+                <h2>快速上手</h2>
+              </div>
+              <p class="guide-section-intro">
+                河狸是一个装进浏览器侧边栏的内容工作台。你在网页上看内容，侧边栏里就能提取、改写、配图，
+                最后把结果放回编辑器。它不是一个需要单独打开的网站，也不占桌面。
+              </p>
+
+              <h3>它能做什么</h3>
+              <div class="module-grid">
+                <div class="module-card">
+                  <div class="mc-top"><span class="mc-icon">🖼️</span><h4>图片创作</h4></div>
+                  <p>图生图与文生图。最多 4 张有序参考图，在提示词里用「图片 1」「图片 2」指代，一次出多张、自动排队。</p>
+                </div>
+                <div class="module-card">
+                  <div class="mc-top"><span class="mc-icon">✍️</span><h4>文案创作</h4></div>
+                  <p>提取小红书图文笔记、X 博文、公众号文章，改写或参考结构创作，可一键插入编辑器；配图仅小红书图文笔记可一并提取。</p>
+                </div>
+                <div class="module-card">
+                  <div class="mc-top"><span class="mc-icon">💬</span><h4>评论助手</h4></div>
+                  <p>开启后，小红书笔记详情页的评论框旁多一个按钮，点一下生成自然短评并填入。</p>
+                </div>
+                <div class="module-card">
+                  <div class="mc-top"><span class="mc-icon">⚙️</span><h4>编辑提示词</h4></div>
+                  <p>把常用的写作要求、产品信息、评论风格存成模板，下次直接选，不用每次重写。</p>
+                </div>
+              </div>
+
+              <h3>支持哪些平台</h3>
+              <div class="guide-table-wrap">
+                <table class="guide-table is-wide">
+                  <thead>
+                    <tr><th>平台</th><th>提取参考内容</th><th>插入生成结果</th><th>评论助手</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>小红书</strong></td><td>文字 + 配图<br /><span class="cell-note">仅图文笔记</span></td><td class="yes">支持</td><td class="yes">支持</td></tr>
+                    <tr><td><strong>X（Twitter）</strong></td><td>仅文字</td><td class="no">—</td><td class="no">—</td></tr>
+                    <tr><td><strong>微信公众号文章</strong></td><td>仅文字</td><td class="no">—</td><td class="no">—</td></tr>
+                    <tr><td><strong>头条号</strong></td><td class="no">—</td><td class="yes">支持</td><td class="no">—</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="muted">
+                <strong>配图只有小红书能提。</strong>小红书限图文笔记，视频笔记不支持提取；X 和公众号只取标题、正文、标签，正文里的插图不会进来。
+              </p>
+              <p class="muted">
+                「插入」是把标题、正文、话题直接写进对应站点的编辑器，省掉复制粘贴。平台页面结构改版时，提取与插入可能短暂失效。
+              </p>
+
+              <h3 id="install">安装扩展</h3>
+              <ol class="steps">
+                <li><strong>解压安装包。</strong>把拿到的 zip 解压到一个固定位置，确认文件夹里能直接看到 <code>manifest.json</code>。不要只解压出单个文件，也不要放在桌面随手一放就删掉——扩展会一直读取这个文件夹。</li>
+                <li><strong>加载到 Chrome。</strong>地址栏输入 <code>chrome://extensions</code> 回车，打开右上角的<strong>开发者模式</strong>，点<strong>加载已解压的扩展程序</strong>，选中刚才那个文件夹。</li>
+                <li><strong>固定到工具栏。</strong>点浏览器右上角的拼图图标，在列表里找到「河狸」，点右侧图钉固定，之后点图标即可打开侧边栏。</li>
+              </ol>
+
+              <div class="toolbar-demo">
+                <div class="tb-frame">
+                  <div class="tb-tabstrip">
+                    <div class="tb-tab"><i></i>小红书 · 笔记详情</div>
+                  </div>
+                  <div class="tb-bar">
+                    <div class="tb-dots"><span></span><span></span><span></span></div>
+                    <div class="tb-addr">🔒 www.xiaohongshu.com/explore/…</div>
+                    <div class="tb-tools">
+                      <div class="tb-btn">🧩</div>
+                      <div class="tb-btn is-helo">🦫</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="tb-legend">
+                  <div><b>1</b><span>拼图图标里是所有已装扩展，河狸默认收在这里。</span></div>
+                  <div><b>2</b><span>固定后，河狸的图标会常驻工具栏，点一下打开侧边栏。</span></div>
+                </div>
+              </div>
+              <p class="muted">示意图：Chrome 工具栏位置。实际图标以你安装后的版本为准。</p>
+
+              <div class="callout is-quiet">
+                <span class="callout-icon">🔄</span>
+                <div class="callout-body">
+                  <p><strong>关于更新：</strong>拿到新版本后，把文件覆盖到<em>原来那个文件夹</em>，回到扩展页面点一下河狸卡片上的刷新按钮即可，配置会保留。如果把文件夹换到别的路径重新加载，扩展会被当成新装的，需要重新填 Key。</p>
+                </div>
+              </div>
+
+              <h3 id="api">配置两个 API Key</h3>
+              <p>
+                河狸本身不带模型，文字和图片都由你自己选的模型服务生成。点面板右上角的 ⚙️ 打开配置，里面有两块：
+                上面一块管文字，下面一块管图片。两块 Key 分开保存、互不覆盖，切换服务商不会把另一把清掉。
+              </p>
+
+              <figure class="shot">
+                <img src="/guide/api-config.png" alt="河狸 API 配置面板：语言模型 API 与图片生成 API 两块配置" loading="lazy" decoding="async" data-zoom />
+                <figcaption>
+                  <b>图 2</b>API 配置面板。上：语言模型，用于文案与评论；下：图片生成，用于图片创作。
+                  两个 Key 输入框下方会显示<em>后 5 位</em>，用来区分你手里的多把 Key。
+                </figcaption>
+              </figure>
+
+              <p><strong>怎么填。</strong>选预设 → Base URL 与 Model Name 会自动填好 → 只填 API Key → 保存。Grsai 的 Base URL 可以留空，会自动走默认节点。</p>
+
+              <div class="guide-table-wrap">
+                <table class="guide-table is-wide">
+                  <thead>
+                    <tr><th>用途</th><th>可选服务商</th><th>说明</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>文字</strong></td>
+                      <td>DeepSeek / 火山方舟 / OpenAI</td>
+                      <td>影响文案生成、改写、调整和评论。三选一即可。</td>
+                    </tr>
+                    <tr>
+                      <td><strong>图片</strong></td>
+                      <td>Grsai（gpt-image-2）/ 火山方舟（Seedream）</td>
+                      <td>影响图片创作。两个服务商各有独立的 Key 槽位。</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3>Key 去哪里申请</h3>
+              <p>
+                下面几家都可以直接用，注册后在控制台创建 API Key，复制到河狸里保存。单价会变，具体以各家页面标价为准，
+                这里只给量级参考。
+              </p>
+
+              <div class="guide-table-wrap">
+                <table class="guide-table is-wide">
+                  <thead>
+                    <tr><th>服务商</th><th>申请入口</th><th>适合谁</th><th>费用量级</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>DeepSeek</strong></td>
+                      <td><code>platform.deepseek.com</code> → API keys</td>
+                      <td>国内直连，中文表达自然，配置最简单。<strong>建议从这里起步。</strong></td>
+                      <td>按 token 计费，日常写笔记的量级很低，充几元能用很久。</td>
+                    </tr>
+                    <tr>
+                      <td><strong>火山方舟</strong></td>
+                      <td><code>console.volcengine.com/ark</code> → API Key 管理</td>
+                      <td>国内直连，豆包系列模型；同一控制台还能开通 Seedream 做图。</td>
+                      <td>新账号通常有免费 token 额度，超出后按量计费。</td>
+                    </tr>
+                    <tr>
+                      <td><strong>OpenAI</strong></td>
+                      <td><code>platform.openai.com/api-keys</code></td>
+                      <td>模型选择多，但访问需要网络环境。</td>
+                      <td>按 token 计费，不同模型差价较大，以页面为准。</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Grsai</strong></td>
+                      <td><code>grsai.com/zh</code></td>
+                      <td>提供 gpt-image-2，出图质感好；属境外服务，访问需要网络环境。</td>
+                      <td>按张计费。第三方中转平台，<strong>建议按需小额充值</strong>，用多少充多少。</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="callout">
+                <span class="callout-icon">⚠️</span>
+                <div class="callout-body">
+                  <p><strong>两笔费用是分开的。</strong>软件本身是一次性获取；模型调用费由你和服务商单独结算，用得多就花得多，河狸不经手这笔钱。</p>
+                  <p><strong>先小额试。</strong>第一次用图片生成，建议先充最小额度跑几张，确认出图质量和速度符合预期，再决定要不要多充。</p>
+                </div>
+              </div>
+
+              <h3>十分钟跑通第一条</h3>
+              <ol class="steps">
+                <li>配好文字 Key（DeepSeek 最省事），保存。</li>
+                <li>打开一篇<strong>小红书图文笔记</strong>，点面板顶部的<strong>提取笔记</strong>。</li>
+                <li>切到<strong>文案创作</strong>，选「改写」，点生成，把结果复制或插入。</li>
+                <li>配好图片 Key，切到<strong>图片创作</strong>，选「文生图」，写一句提示词，生成。</li>
+              </ol>
+            </section>
+
+            <!-- ============ 02 ============ -->
+            <section class="guide-section" id="image">
+              <div class="guide-section-head">
+                <span class="guide-section-num">02</span>
+                <h2>图片创作</h2>
+              </div>
+              <p class="guide-section-intro">
+                这是默认打开的第一个 Tab。两种模式：<strong>图生图</strong>拿现成的图片当参考，<strong>文生图</strong>只用文字描述。
+                两种模式共用提示词、风格和比例，区别只在有没有参考图。
+              </p>
+
+              <h3 id="image-ui">界面怎么分区</h3>
+              <figure class="shot">
+                <img src="/guide/ai-overview.png" alt="图片创作面板：模式切换、提取的图片、参考图、图片顺序、提示词、风格与比例、生成按钮" loading="lazy" decoding="async" data-zoom />
+                <figcaption>
+                  <b>图 3</b>图片创作面板（图生图）。
+                  ① 模式切换 ② 从小红书图文笔记提取的配图，可多选 ③ 参考图上传入口 ④ 图片顺序，编号即引用名
+                  ⑤ 提示词，上限 1000 字 ⑥ 创作风格与图片比例 ⑦ 生成按钮。
+                </figcaption>
+              </figure>
+
+              <h3>图生图：把几张图组合成一张</h3>
+              <p>
+                参考图最多 <strong>4 张</strong>，每一张都有一个编号。编号不是装饰——你在提示词里写「图片 2」，
+                模型就认这张。所以可以先说清关系，再出图。
+              </p>
+              <ol class="steps">
+                <li><strong>选图。</strong>打开一篇<strong>小红书图文笔记</strong>并提取后，「提取的图片」会出现该笔记的配图。单击选中一张；打开<strong>多选模式</strong>后可以连选多张，选中顺序就是图片编号顺序。其他平台只提取文字，这一栏是空的，用<strong>＋</strong>从本地传图即可，两者会合并到同一个序列里。</li>
+                <li><strong>看顺序。</strong>「图片顺序」列出当前全部参考图，并标明来源（笔记 / 上传）。删除中间某一张，后面的会自动重新编号，不用手动改提示词。</li>
+                <li><strong>写提示词。</strong>用编号说明关系，比堆形容词有效得多。例如：「把图片 2 的配色用到图片 1，产品居中，右上角留白」。</li>
+                <li><strong>选风格和比例，生成。</strong>出图后结果会进记录区，可下载、可复用提示词再改。</li>
+              </ol>
+
+              <div class="callout is-tip">
+                <span class="callout-icon">💡</span>
+                <div class="callout-body">
+                  <p><strong>一条好用的提示词结构：</strong>改什么（图片 2 的配色 / 换背景 / 加阴影）＋ 保留什么（产品形态不变）＋ 画面要求（居中、留白、简洁）。三句话通常比一整段形容词更稳。</p>
+                </div>
+              </div>
+
+              <h3>文生图：从零做一张配图</h3>
+              <p>
+                切到<strong>文生图</strong>，图片区域会收起，只剩提示词。适合还没有素材、只需要一张氛围图或封面图的时候。
+                这时风格选择的影响会更明显，建议一次只改一个变量：先定风格，再调比例。
+              </p>
+
+              <h3 id="image-style">风格与比例</h3>
+              <div class="guide-table-wrap">
+                <table class="guide-table">
+                  <thead>
+                    <tr><th>创作风格</th><th>适合的场景</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>不指定风格</strong></td><td>让模型自己判断，提示词里已经写清画面时用。</td></tr>
+                    <tr><td><strong>保持原图</strong></td><td>只想改背景、光影、构图，画风尽量不动。</td></tr>
+                    <tr><td><strong>水彩手绘</strong></td><td>生活方式、护肤、文具类内容。</td></tr>
+                    <tr><td><strong>日系动漫</strong></td><td>二次元受众、年轻化表达。</td></tr>
+                    <tr><td><strong>国潮插画</strong></td><td>节庆、礼盒、国货品牌。</td></tr>
+                    <tr><td><strong>奶油 Ins 风</strong></td><td>家居、母婴、美妆的常见主页风格。</td></tr>
+                    <tr><td><strong>赛博朋克</strong></td><td>数码、潮玩、需要强对比的封面。</td></tr>
+                    <tr><td><strong>黏土手办</strong></td><td>产品拟物化、可爱向封面。</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="guide-table-wrap">
+                <table class="guide-table">
+                  <thead>
+                    <tr><th>比例</th><th>典型用途</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>3:4</strong></td><td>小红书竖版首图，最常用。</td></tr>
+                    <tr><td><strong>1:1</strong></td><td>方图，通用性好，适合多图拼贴。</td></tr>
+                    <tr><td><strong>9:16</strong></td><td>全屏竖版、手机端封面。</td></tr>
+                    <tr><td><strong>4:3</strong> / <strong>2:3</strong></td><td>横版细节图 / 更瘦长的竖图。</td></tr>
+                    <tr><td><strong>16:9</strong></td><td>横版横幅、文章头图。</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3>排队与并发</h3>
+              <p>
+                可以连着提交多个任务，不用等上一张出完。同一时间最多 <strong>2 个</strong>在跑，多出来的自动排队；
+                提交后有 <strong>1.5 秒</strong>冷却，防止手抖重复提交。同样的内容在 1.5 秒内重复提交会被直接拦下，不会白花钱。
+              </p>
+              <p class="muted">排队中的任务可以取消；已经发出请求的任务，取消后结果会被忽略，但仍可能产生一次调用费用。</p>
+
+              <h3 id="image-records">记录、状态与保存</h3>
+              <figure class="shot is-wide">
+                <img src="/guide/ai-records.png" alt="生成记录区：统计条、保存路径设置，以及已完成、生成中、失败三种状态的任务卡" loading="lazy" decoding="async" data-zoom />
+                <figcaption>
+                  <b>图 4</b>生成记录。顶部是进行中 / 已完成 / 失败计数与保存路径；
+                  每条记录都是一次独立任务，状态不同，可用操作也不同。
+                </figcaption>
+              </figure>
+
+              <div class="guide-table-wrap">
+                <table class="guide-table is-wide">
+                  <thead>
+                    <tr><th>状态</th><th>含义</th><th>可做的操作</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>排队中</strong></td><td>已提交，等待空闲槽位。</td><td>取消、复用提示词、删除</td></tr>
+                    <tr><td><strong>生成中</strong></td><td>正在请求图片服务，显示进度。</td><td>取消、复用提示词</td></tr>
+                    <tr><td><strong>已完成</strong></td><td>出图成功，已按设置保存到本地。</td><td>下载、复制地址、复用提示词、删除；点缩略图可放大</td></tr>
+                    <tr><td><strong>失败</strong></td><td>请求出错，卡片上会写明原因。</td><td>重试、复用提示词、删除</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p><strong>复用提示词</strong>会把这条记录的提示词、风格、比例回填到上方表单，改几个字就能再出一版，不必重打一遍。</p>
+
+              <h3>图片存在哪里</h3>
+              <ul class="plain">
+                <li>默认自动保存到 Chrome 下载目录下的 <code>下载/河狸图片/</code>，勾掉「保存到本地」则不自动存。</li>
+                <li>路径可以改，支持多层，比如 <code>河狸图片/01</code>；不存在的文件夹会自动逐级创建。</li>
+                <li>重名文件自动加后缀，不会覆盖之前的图。</li>
+                <li>点路径右侧的文件夹图标，会在访达（Windows 为资源管理器）里定位到最新保存的那张。</li>
+                <li>点旁边的 <strong>?</strong> 可以直接打开关于下载的常见问题。</li>
+              </ul>
+
+              <div class="callout">
+                <span class="callout-icon">📌</span>
+                <div class="callout-body">
+                  <p><strong>记录只在面板打开期间有效。</strong>关掉侧边栏再打开，记录列表会清空——但已经保存到本地的图片不受影响，去文件夹里找就行。想留着对比，就在关闭前先下载或截图。</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- ============ 03 ============ -->
+            <section class="guide-section" id="copy">
+              <div class="guide-section-head">
+                <span class="guide-section-num">03</span>
+                <h2>文案创作</h2>
+              </div>
+              <p class="guide-section-intro">
+                这个 Tab 是两步：先把页面上的内容<strong>提取</strong>进来，再<strong>生成</strong>一段属于你的表达。
+                两步之间有依赖关系，没提取成功，第二步是锁着的。
+              </p>
+
+              <h3 id="copy-extract">第一步：提取参考内容</h3>
+              <p>
+                打开目标页面，点面板顶部的提取按钮。按钮文案会跟着当前页面变：
+                小红书是「📥 提取笔记」，X 是「🐦 提取X博文」，公众号文章是「📰 提取公众号文章」。
+              </p>
+              <p>
+                各平台能提取到的东西不一样：<strong>小红书只支持图文笔记</strong>，图文笔记会带标题、正文、标签和配图，
+                视频笔记不支持提取；<strong>X 和公众号只提取文字</strong>，正文里的插图不会进来。
+              </p>
+
+              <figure class="shot">
+                <img src="/guide/copy-extract.png" alt="文案创作第一步：提取后的笔记标题、正文、标签与配图，第二步显示可生成" loading="lazy" decoding="async" data-zoom />
+                <figcaption>
+                  <b>图 5</b>提取成功（图为小红书图文笔记），标题、正文、标签、配图都会列出来；第二步从锁定变为可生成，并出现改写 / 创作的切换。
+                </figcaption>
+              </figure>
+
+              <ul class="plain">
+                <li>提取的是<strong>当前页面</strong>的内容，所以先确认浏览器地址栏停在你想参考的那篇。</li>
+                <li>小红书笔记详情页最稳；列表页、搜索页没有正文可提，视频笔记也提不了。</li>
+                <li>配图只有小红书图文笔记会一起带过来，可以直接在「图片创作」里当参考图用；X 和公众号只取文字，需要配图就手动上传。</li>
+                <li>提取失败时，先刷新页面再试一次；平台改版期间可能需要等更新。</li>
+              </ul>
+
+              <h3 id="copy-mode">第二步：改写，还是创作</h3>
+              <div class="guide-table-wrap">
+                <table class="guide-table is-wide">
+                  <thead>
+                    <tr><th>模式</th><th>做什么</th><th>需要选产品</th><th>什么时候用</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>改写</strong></td>
+                      <td>保留参考内容的风格、结构和情绪，换一套表达重写。</td>
+                      <td class="no">不需要</td>
+                      <td>已有想表达的内容，只想换个说法。</td>
+                    </tr>
+                    <tr>
+                      <td><strong>创作</strong></td>
+                      <td>参考结构，围绕<strong>你自己的产品</strong>重新组织内容。</td>
+                      <td class="yes">必须选</td>
+                      <td>有明确要推的产品，想借一个成熟的结构。</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>
+                选「创作」时会多出产品选择框。产品在<strong>编辑提示词 → 产品信息管理</strong>里维护，填一次就能反复用。
+                没选产品直接点生成会被拦下，这是为了避免写出一段"没有主语"的文案。
+              </p>
+              <p>
+                「笔记要求」下拉里是你保存过的提示词模板，比如「真实体验感」「干货清单体」。不选就用默认要求。
+              </p>
+
+              <div class="callout is-quiet">
+                <span class="callout-icon">🧭</span>
+                <div class="callout-body">
+                  <p><strong>参考不等于照抄。</strong>提取进来的是结构与话题方向；生成时请结合自己的真实体验和产品信息调整，发布前过一遍事实与合规，尤其是功效、价格、对比类表述。</p>
+                </div>
+              </div>
+
+              <h3 id="copy-output">结果怎么用</h3>
+              <figure class="shot">
+                <img src="/guide/copy-output.png" alt="生成结果：标题、笔记正文、话题三块，各自带复制与插入按钮，下方是调整输入框" loading="lazy" decoding="async" data-zoom />
+                <figcaption>
+                  <b>图 6</b>结果分成标题、正文、话题三块，各自有<em>复制</em>和<em>插入</em>。底部输入框用于继续微调，只改正文。
+                </figcaption>
+              </figure>
+
+              <ul class="plain">
+                <li><strong>复制</strong>：把这一块单独复制到剪贴板，粘到哪儿都行。</li>
+                <li><strong>插入</strong>：直接写进当前页面的编辑器。小红书与头条号支持，其他平台用复制。</li>
+                <li><strong>调整</strong>：在底部输入一句修改意见，比如「语气更自然一点」「缩短到 200 字」，再点调整。标题和话题不会被动，只有正文会重写。</li>
+                <li>不满意可以反复调整，每次都在上一版基础上改，不用从头生成。</li>
+              </ul>
+            </section>
+
+            <!-- ============ 04 ============ -->
+            <section class="guide-section" id="comment">
+              <div class="guide-section-head">
+                <span class="guide-section-num">04</span>
+                <h2>评论助手</h2>
+              </div>
+              <p class="guide-section-intro">
+                这个模块不产出内容，只在你浏览笔记时多给一个按钮。开启一次，之后一直在，不想用关掉即可。
+              </p>
+
+              <figure class="shot">
+                <img src="/guide/comment.png" alt="评论助手面板：启动开关、评论要求下拉与要求内容预览" loading="lazy" decoding="async" data-zoom />
+                <figcaption>
+                  <b>图 7</b>评论助手。开关打开后，页面里的评论框旁才会出现生成按钮；「评论要求」决定评论的语气和长度。
+                </figcaption>
+              </figure>
+
+              <ol class="steps">
+                <li>打开<strong>启动评论助手</strong>开关。</li>
+                <li>在「评论要求」里选一个模板，下方会显示这条要求的具体内容，确认是你要的语气。</li>
+                <li>进入小红书笔记详情页，评论区输入框旁出现 <strong>✨ AI评论</strong> 按钮，点一下生成并填入。</li>
+                <li>内容可以直接改，确认后再发送。</li>
+              </ol>
+
+              <div class="guide-table-wrap">
+                <table class="guide-table">
+                  <thead>
+                    <tr><th>项</th><th>说明</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>生效范围</strong></td><td>仅小红书笔记详情页，其他平台不显示按钮。</td></tr>
+                    <tr><td><strong>字数</strong></td><td>从你的评论要求里识别「N 字」，自动夹在 20–200 字之间；没写就按默认上限。</td></tr>
+                    <tr><td><strong>依据</strong></td><td>读取当前笔记的标题与正文，所以评论和内容相关，不是通用话术。</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="callout">
+                <span class="callout-icon">⚠️</span>
+                <div class="callout-body">
+                  <p><strong>评论还是要自己看一眼。</strong>它是社区互动，不是发布位。生成内容仅作草稿，是否发送、怎么改由你判断；高频重复评论容易被平台判定为异常行为。</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- ============ 05 ============ -->
+            <section class="guide-section" id="prompts">
+              <div class="guide-section-head">
+                <span class="guide-section-num">05</span>
+                <h2>编辑提示词</h2>
+              </div>
+              <p class="guide-section-intro">
+                这里放的是你反复要用的东西：写作要求、产品资料、评论风格。存一次，之后在对应 Tab 的下拉框里直接选。
+              </p>
+
+              <figure class="shot">
+                <img src="/guide/prompts.png" alt="编辑提示词面板：改写笔记要求、创作笔记要求、产品信息管理、评论要求管理四个折叠区" loading="lazy" decoding="async" data-zoom />
+                <figcaption>
+                  <b>图 8</b>四个折叠区，各自独立管理。已保存的条目可以编辑、设为默认、删除；带「默认」标记的那条会被自动选中。
+                </figcaption>
+              </figure>
+
+              <div class="guide-table-wrap">
+                <table class="guide-table">
+                  <thead>
+                    <tr><th>折叠区</th><th>用在哪</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>改写笔记要求</strong></td><td>文案创作 → 改写模式的「笔记要求」下拉。</td></tr>
+                    <tr><td><strong>创作笔记要求</strong></td><td>文案创作 → 创作模式的「笔记要求」下拉。</td></tr>
+                    <tr><td><strong>产品信息管理</strong></td><td>创作模式的产品下拉。产品名称 + 核心卖点、适用人群，写得越具体，生成的内容越贴。</td></tr>
+                    <tr><td><strong>评论要求管理</strong></td><td>评论助手的「评论要求」下拉。在这里写清语气、长度、禁止事项。</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <ul class="plain">
+                <li><strong>新增</strong>：填名称和内容，点「添加」。名称是给你自己看的，越短越好选。</li>
+                <li><strong>设默认</strong>：设为默认后，下次打开对应的下拉框会自动选中它，省一步。</li>
+                <li><strong>编辑 / 删除</strong>：每条右侧有按钮。删除是不可恢复的，重要内容建议先在别处留一份。</li>
+                <li>首次安装时会写入几条内置的默认要求，可以直接用，也可以改；改动只影响你自己这份。</li>
+              </ul>
+
+              <div class="callout is-tip">
+                <span class="callout-icon">✍️</span>
+                <div class="callout-body">
+                  <p><strong>提示词写什么最有用：</strong>语气（真诚 / 干货 / 轻松）、结构（先痛点后方案、清单体）、长度、不要什么（不要夸张促销、不要绝对化用语）。比"写得好一点"这种要求有效得多。</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- ============ 06 ============ -->
+            <section class="guide-section" id="faq">
+              <div class="guide-section-head">
+                <span class="guide-section-num">06</span>
+                <h2>常见问题</h2>
+              </div>
+              <p class="guide-section-intro">
+                按「现象 → 原因 → 处理」列。绝大多数问题出在浏览器设置或 Key 上，不用重装。
+              </p>
+
+              <div class="guide-table-wrap">
+                <table class="guide-table is-wide">
+                  <thead>
+                    <tr><th>现象</th><th>原因</th><th>处理</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>每张图都弹「选择保存位置」</strong></td>
+                      <td>Chrome 全局的「下载前询问保存位置」优先级高于任何扩展。</td>
+                      <td>打开 <code>chrome://settings/downloads</code>，关闭「下载前询问每个文件的保存位置」，再生成一张验证。</td>
+                    </tr>
+                    <tr>
+                      <td><strong>提示「此网站想要下载多个文件」</strong></td>
+                      <td>批量自动保存会连续触发下载，需要一次性授权。</td>
+                      <td>点<strong>允许</strong>，之后不再询问。</td>
+                    </tr>
+                    <tr>
+                      <td><strong>图片到底存哪了</strong></td>
+                      <td>默认走 Chrome 下载目录的子文件夹。</td>
+                      <td>看图片创作底部第二行的路径，点文件夹图标直接定位。</td>
+                    </tr>
+                    <tr>
+                      <td><strong>点生成没反应 / 提示未配置</strong></td>
+                      <td>对应的 Key 没填，或填在了另一个服务商槽位。</td>
+                      <td>点 ⚙️ 检查两块配置，注意输入框下方的「后 5 位」是否和你手里的 Key 对得上。</td>
+                    </tr>
+                    <tr>
+                      <td><strong>报 401 / 无效 Key</strong></td>
+                      <td>Key 复制不全、被空格污染，或已被服务商回收。</td>
+                      <td>重新复制完整 Key 保存；仍不行就到服务商控制台确认这把 Key 是否有效、余额是否为零。</td>
+                    </tr>
+                    <tr>
+                      <td><strong>报 429 / 请求过于频繁</strong></td>
+                      <td>触发了服务商的速率限制。</td>
+                      <td>等几分钟再试，或把并发减到一次一个。记录卡上可以直接点「重试」。</td>
+                    </tr>
+                    <tr>
+                      <td><strong>生成超时 / 一直转圈</strong></td>
+                      <td>图片服务响应慢，或本地网络到服务商不通。</td>
+                      <td>先取消任务再重试；Grsai 属境外服务，检查网络环境。换个时间段通常就好。</td>
+                    </tr>
+                    <tr>
+                      <td><strong>关掉侧边栏，记录没了</strong></td>
+                      <td>记录只保存在面板运行期间，不落盘。</td>
+                      <td>已生成的图片在本地文件夹里；需要保留提示词就先「复用」或复制下来。</td>
+                    </tr>
+                    <tr>
+                      <td><strong>提取不到内容</strong></td>
+                      <td>不在详情页；小红书打开的是视频笔记；或页面改版导致选择器失效。</td>
+                      <td>确认停在该篇笔记的详情页且为图文笔记，刷新后重试；持续失败说明需要更新版本。</td>
+                    </tr>
+                    <tr>
+                      <td><strong>提取后没有配图</strong></td>
+                      <td>配图只有小红书图文笔记会提取。X 和公众号只取文字，视频笔记不取图。</td>
+                      <td>换一篇小红书图文笔记提取；或到「图片创作」点 ＋ 从本地传图。</td>
+                    </tr>
+                    <tr>
+                      <td><strong>看不到 ✨ AI评论 按钮</strong></td>
+                      <td>开关没开，或当前不是小红书详情页。</td>
+                      <td>回面板打开开关，刷新页面。按钮出现在评论输入框附近，需要先滚动到评论区。</td>
+                    </tr>
+                    <tr>
+                      <td><strong>配置和内容会被上传吗</strong></td>
+                      <td>—</td>
+                      <td>API 配置存在浏览器本地。生成时，必要内容会发送给<strong>你自己配置的</strong>模型服务商；河狸官网不接收这些内容。请同时了解所选服务商的隐私与计费规则。</td>
+                    </tr>
+                    <tr>
+                      <td><strong>怎么更新到新版本</strong></td>
+                      <td>—</td>
+                      <td>把新文件覆盖到原文件夹，在 <code>chrome://extensions</code> 点河狸卡片上的刷新。配置保留。</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="guide-next">
+                <div>
+                  <strong>还没装河狸？</strong>
+                  <p>扫码获取安装包，按这篇说明十分钟就能跑通第一条内容。</p>
+                </div>
+                <button class="button button-large" type="button" data-get-trigger>
+                  立即获取河狸<svg class="icon"><use href="#i-arrow" /></svg>
+                </button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-main">
+        <div class="footer-brand">
+          <a class="brand" href="/"><img src="/logo.png" width="40" height="40" alt="" /><span class="brand-name">河狸</span></a>
+          <p>把灵感，搭成作品。</p>
+        </div>
+        <div class="footer-links">
+          <div><strong>产品</strong><a href="/#features">核心功能</a><a href="/guide.html">使用说明</a><a href="/#pricing">价格</a></div>
+          <div><strong>了解</strong><a href="/#audiences">适用人群</a><a href="/#faq">常见问题</a><button class="footer-get-link" type="button" data-get-trigger>扫码获取</button></div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>© <span data-current-year>2026</span> 河狸. All rights reserved.</span>
+        <p>河狸为独立创作工具，与所列内容平台无隶属关系。请遵守平台规则，尊重原创与知识产权。</p>
+      </div>
+    </footer>
+
+    <div class="get-modal" data-get-modal hidden>
+      <div class="get-modal-backdrop" data-get-close></div>
+      <div class="get-modal-panel" role="dialog" aria-modal="true" aria-labelledby="get-modal-title" tabindex="-1" data-get-panel>
+        <button class="get-modal-close" type="button" data-get-close aria-label="关闭弹窗">
+          <svg class="icon"><use href="#i-close" /></svg>
+        </button>
+        <span class="section-kicker">GET HELI</span>
+        <h2 id="get-modal-title">扫码获取河狸</h2>
+        <p class="get-modal-hint" data-wechat-hint>微信扫码，添加后获取河狸</p>
+        <div class="get-qr">
+          <img data-qrcode-image src="/qrcode-placeholder.svg" width="220" height="220" alt="获取河狸的微信二维码" />
+        </div>
+        <p class="get-qr-note" data-qrcode-note hidden>当前为占位二维码，正式上线前请替换为真实微信二维码。</p>
+        <a class="button button-block get-purchase-link" data-purchase-link href="#" target="_blank" rel="noopener noreferrer" hidden>前往购买页<svg class="icon"><use href="#i-arrow" /></svg></a>
+      </div>
+    </div>
+
+    <div class="shot-zoom" data-shot-zoom aria-hidden="true">
+      <button class="shot-zoom-close" type="button" data-shot-close aria-label="关闭大图">✕</button>
+      <img alt="" data-shot-zoom-img />
+      <p class="shot-zoom-hint">点击空白处或按 Esc 关闭</p>
+    </div>
+
+    <script type="module" src="/src/guide.js"></script>
+  </body>
+</html>
