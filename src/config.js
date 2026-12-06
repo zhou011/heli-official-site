@@ -1,9 +1,12 @@
+// 占位图路径：仍保留，用于「还没放二维码」时显式降级
+export const PLACEHOLDER_QRCODE = '/qrcode-placeholder.svg';
+
 export const DEFAULT_CONFIG = Object.freeze({
   originalPrice: 199,
   currentPrice: 99,
   priceBadge: '首发特惠',
   purchaseUrl: '',
-  qrcodeImage: '/qrcode-placeholder.svg',
+  qrcodeImage: '/qrcode.png',
   wechatHint: '微信扫码，添加后获取河狸',
 });
 
@@ -54,12 +57,15 @@ function cleanLabel(value, fallback, max = 24) {
 }
 
 export function getSiteConfig(env = {}) {
+  const rawQrcode = safeImage(env.VITE_QRCODE_IMAGE, DEFAULT_CONFIG.qrcodeImage);
+
   return {
     originalPrice: parsePrice(env.VITE_PRICE_ORIGINAL, DEFAULT_CONFIG.originalPrice),
     currentPrice: parsePrice(env.VITE_PRICE_CURRENT, DEFAULT_CONFIG.currentPrice),
     priceBadge: cleanLabel(env.VITE_PRICE_BADGE, DEFAULT_CONFIG.priceBadge),
     purchaseUrl: safeUrl(env.VITE_PURCHASE_URL, DEFAULT_CONFIG.purchaseUrl),
-    qrcodeImage: safeImage(env.VITE_QRCODE_IMAGE, DEFAULT_CONFIG.qrcodeImage),
+    // 占位图路径是历史哨兵，不再是有效配置：指到它时回落到默认真实二维码
+    qrcodeImage: rawQrcode.includes('qrcode-placeholder') ? DEFAULT_CONFIG.qrcodeImage : rawQrcode,
     wechatHint: cleanLabel(env.VITE_WECHAT_HINT, DEFAULT_CONFIG.wechatHint, 40),
   };
 }

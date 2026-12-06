@@ -1,5 +1,5 @@
 import './styles.css';
-import { DEFAULT_CONFIG, formatPrice, getSiteConfig } from './config.js';
+import { formatPrice, getSiteConfig } from './config.js';
 
 const config = getSiteConfig(import.meta.env);
 
@@ -22,8 +22,8 @@ for (const element of document.querySelectorAll('[data-qrcode-note]')) {
   element.hidden = true;
 }
 
-// 还没配真实二维码时：整块隐藏，弹窗只保留「即将上线」的说明，避免线上露出占位图
-const hasRealQrcode = config.qrcodeImage !== DEFAULT_CONFIG.qrcodeImage;
+// 没配真实二维码（仍是占位图）时：整块隐藏，弹窗只保留说明，避免线上露出占位图
+const hasRealQrcode = !String(config.qrcodeImage).includes('qrcode-placeholder');
 if (!hasRealQrcode) {
   for (const element of document.querySelectorAll('.get-qr')) {
     element.hidden = true;
