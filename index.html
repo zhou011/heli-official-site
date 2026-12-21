@@ -297,9 +297,20 @@
         </button>
         <span class="section-kicker">GET HELI</span>
         <h2 id="get-modal-title">扫码获取河狸</h2>
-        <p class="get-modal-hint" data-wechat-hint>微信扫码，添加后获取河狸</p>
-        <div class="get-qr">
-          <img data-qrcode-image src="/qrcode.png" width="220" height="220" alt="河狸二维码，扫码获取或下载" />
+        <p class="get-modal-hint" data-wechat-hint>扫码添加企业微信，或前往 B 站商品页购买</p>
+        <div class="get-qr-grid">
+          <figure class="get-qr-card" data-wechat-card>
+            <div class="get-qr">
+              <img data-qrcode-image src="/qrcode.png" width="180" height="180" alt="河狸企业微信二维码，扫码添加" />
+            </div>
+            <figcaption class="get-qr-caption" data-wechat-caption>加入企业微信购买</figcaption>
+          </figure>
+          <figure class="get-qr-card" data-bilibili-card>
+            <div class="get-qr">
+              <img data-bilibili-qrcode-image src="/download-qrcode.png" width="180" height="180" alt="河狸 B 站商品页二维码，扫码购买" />
+            </div>
+            <figcaption class="get-qr-caption" data-bilibili-caption>B 站扫码购买</figcaption>
+          </figure>
         </div>
         <p class="get-qr-note" data-qrcode-note hidden>当前为占位二维码，正式上线前请替换为真实微信二维码。</p>
         <a class="button button-block get-purchase-link" data-purchase-link href="#" target="_blank" rel="noopener noreferrer" hidden>前往购买页<svg class="icon"><use href="#i-arrow" /></svg></a>

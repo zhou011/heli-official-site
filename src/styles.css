@@ -56,14 +56,18 @@ body.is-modal-open { overflow: hidden; }
 
 .get-modal { position: fixed; z-index: 200; inset: 0; display: grid; place-items: center; padding: 24px; }
 .get-modal-backdrop { position: absolute; inset: 0; background: rgba(36, 27, 30, 0.46); backdrop-filter: blur(6px); }
-.get-modal-panel { position: relative; width: min(100%, 400px); max-height: calc(100vh - 48px); overflow: auto; padding: 36px 32px 32px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); box-shadow: var(--shadow-lg); text-align: center; }
+.get-modal-panel { position: relative; width: min(100%, 480px); max-height: calc(100vh - 48px); overflow: auto; padding: 36px 32px 32px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); box-shadow: var(--shadow-lg); text-align: center; }
 .get-modal-panel:focus { outline: none; }
 .get-modal-close { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: 10px; background: transparent; color: var(--muted); cursor: pointer; }
 .get-modal-close:hover { color: var(--ink); background: var(--cream); }
 .get-modal-panel h2 { margin: 8px 0 8px; font-size: 26px; letter-spacing: -.03em; }
 .get-modal-hint { margin: 0 0 22px; color: var(--muted); font-size: 14px; line-height: 1.7; }
-.get-qr { width: fit-content; margin: 0 auto; padding: 14px; border: 1px solid var(--line); border-radius: 20px; background: white; box-shadow: var(--shadow-sm); }
-.get-qr img { width: 220px; height: 220px; border-radius: 10px; }
+.get-qr-grid { display: flex; justify-content: center; align-items: flex-start; gap: 14px; }
+.get-qr-card { margin: 0; flex: 0 1 190px; min-width: 0; }
+.get-qr-card[hidden] { display: none; }
+.get-qr { width: fit-content; margin: 0 auto; padding: 12px; border: 1px solid var(--line); border-radius: 20px; background: white; box-shadow: var(--shadow-sm); }
+.get-qr img { display: block; width: 166px; height: 166px; border-radius: 10px; }
+.get-qr-caption { margin: 10px 0 0; color: var(--ink); font-size: 13px; font-weight: 600; line-height: 1.5; }
 .get-qr-note { margin: 14px 0 0; color: var(--muted-light); font-size: 11px; line-height: 1.7; }
 .get-purchase-link { margin-top: 22px; }
 .footer-get-link { padding: 0; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 12px; text-align: left; cursor: pointer; }
@@ -292,7 +296,7 @@ body.is-modal-open { overflow: hidden; }
   .pricing-info { padding: 30px 25px; }.pricing-info h3 { font-size: 28px; }.pricing-features { grid-template-columns: 1fr; gap: 12px; }.pricing-action { padding: 32px 25px; }.current-price strong { font-size: 72px; }
   .faq-list summary { font-size: 14px; }.final-section { padding-bottom: 60px; }.final-card { width: calc(100% - 30px); padding: 52px 22px; border-radius: 24px; }.final-card h2 { font-size: 33px; }
   .footer-main { flex-direction: column; }.footer-links { gap: 70px; }.footer-bottom { flex-direction: column; }.footer-bottom p { text-align: left; }
-  .get-modal { padding: 16px; }.get-modal-panel { padding: 32px 22px 26px; border-radius: 22px; }.get-modal-panel h2 { font-size: 23px; }.get-qr img { width: 190px; height: 190px; }
+  .get-modal { padding: 16px; }.get-modal-panel { padding: 32px 22px 26px; border-radius: 22px; }.get-modal-panel h2 { font-size: 23px; }.get-qr-grid { gap: 10px; }.get-qr-card { flex-basis: 148px; }.get-qr { padding: 9px; border-radius: 16px; }.get-qr img { width: 124px; height: 124px; }.get-qr-caption { font-size: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

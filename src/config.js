@@ -7,7 +7,10 @@ export const DEFAULT_CONFIG = Object.freeze({
   priceBadge: '首发特惠',
   purchaseUrl: '',
   qrcodeImage: '/qrcode.png',
-  wechatHint: '微信扫码，添加后获取河狸',
+  wechatHint: '扫码添加企业微信，或前往 B 站商品页购买',
+  wechatCaption: '加入企业微信购买',
+  bilibiliQrcodeImage: '/download-qrcode.png',
+  bilibiliHint: 'B 站扫码购买',
 });
 
 export function parsePrice(value, fallback) {
@@ -58,6 +61,7 @@ function cleanLabel(value, fallback, max = 24) {
 
 export function getSiteConfig(env = {}) {
   const rawQrcode = safeImage(env.VITE_QRCODE_IMAGE, DEFAULT_CONFIG.qrcodeImage);
+  const rawBilibiliQrcode = safeImage(env.VITE_BILIBILI_QRCODE_IMAGE, DEFAULT_CONFIG.bilibiliQrcodeImage);
 
   return {
     originalPrice: parsePrice(env.VITE_PRICE_ORIGINAL, DEFAULT_CONFIG.originalPrice),
@@ -67,5 +71,10 @@ export function getSiteConfig(env = {}) {
     // 占位图路径是历史哨兵，不再是有效配置：指到它时回落到默认真实二维码
     qrcodeImage: rawQrcode.includes('qrcode-placeholder') ? DEFAULT_CONFIG.qrcodeImage : rawQrcode,
     wechatHint: cleanLabel(env.VITE_WECHAT_HINT, DEFAULT_CONFIG.wechatHint, 40),
+    wechatCaption: cleanLabel(env.VITE_WECHAT_CAPTION, DEFAULT_CONFIG.wechatCaption, 24),
+    bilibiliQrcodeImage: rawBilibiliQrcode.includes('qrcode-placeholder')
+      ? DEFAULT_CONFIG.bilibiliQrcodeImage
+      : rawBilibiliQrcode,
+    bilibiliHint: cleanLabel(env.VITE_BILIBILI_HINT, DEFAULT_CONFIG.bilibiliHint, 24),
   };
 }

@@ -18,6 +18,15 @@ for (const element of document.querySelectorAll('[data-wechat-hint]')) {
 for (const element of document.querySelectorAll('[data-qrcode-image]')) {
   element.src = config.qrcodeImage;
 }
+for (const element of document.querySelectorAll('[data-wechat-caption]')) {
+  element.textContent = config.wechatCaption;
+}
+for (const element of document.querySelectorAll('[data-bilibili-qrcode-image]')) {
+  element.src = config.bilibiliQrcodeImage;
+}
+for (const element of document.querySelectorAll('[data-bilibili-caption]')) {
+  element.textContent = config.bilibiliHint;
+}
 for (const element of document.querySelectorAll('[data-qrcode-note]')) {
   element.hidden = true;
 }
@@ -25,7 +34,7 @@ for (const element of document.querySelectorAll('[data-qrcode-note]')) {
 // 没配真实二维码（仍是占位图）时：整块隐藏，弹窗只保留说明，避免线上露出占位图
 const hasRealQrcode = !String(config.qrcodeImage).includes('qrcode-placeholder');
 if (!hasRealQrcode) {
-  for (const element of document.querySelectorAll('.get-qr')) {
+  for (const element of document.querySelectorAll('.get-qr-card[data-wechat-card]')) {
     element.hidden = true;
   }
   for (const element of document.querySelectorAll('[data-wechat-hint]')) {

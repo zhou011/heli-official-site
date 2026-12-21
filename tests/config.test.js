@@ -16,7 +16,21 @@ test('未配置时使用合理默认价格与扫码入口', () => {
   assert.equal(config.priceBadge, '首发特惠');
   assert.equal(config.qrcodeImage, DEFAULT_CONFIG.qrcodeImage);
   assert.equal(config.wechatHint, DEFAULT_CONFIG.wechatHint);
+  assert.equal(config.wechatCaption, DEFAULT_CONFIG.wechatCaption);
+  assert.equal(config.bilibiliQrcodeImage, DEFAULT_CONFIG.bilibiliQrcodeImage);
+  assert.equal(config.bilibiliHint, DEFAULT_CONFIG.bilibiliHint);
   assert.equal(config.purchaseUrl, '');
+});
+
+test('右侧 B 站二维码及两侧说明文字可配置', () => {
+  const config = getSiteConfig({
+    VITE_WECHAT_CAPTION: '加企微购买',
+    VITE_BILIBILI_QRCODE_IMAGE: '/download-qrcode.png',
+    VITE_BILIBILI_HINT: 'B 站下单',
+  });
+  assert.equal(config.wechatCaption, '加企微购买');
+  assert.equal(config.bilibiliQrcodeImage, '/download-qrcode.png');
+  assert.equal(config.bilibiliHint, 'B 站下单');
 });
 
 test('原价和现价均从环境变量读取', () => {
