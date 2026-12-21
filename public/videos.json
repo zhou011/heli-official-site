@@ -1,0 +1,38 @@
+{
+  "updatedAt": "2026-12-21T07:35:08.440Z",
+  "albums": [
+    {
+      "title": "河狸",
+      "mid": "1076334100",
+      "seasonId": "9833031",
+      "url": "https://space.bilibili.com/1076334100/lists/9833031?type=season",
+      "cover": "https://archive.biliimg.com/bfs/archive/74fd7489e25c6e4f9b16021b2ac969edabd7d445.jpg"
+    }
+  ],
+  "videos": [
+    {
+      "bvid": "BV1eKUhzJEpX",
+      "title": "河狸 2.0 安装教程｜从下载解压到加载扩展，Chrome 插件 8 步装好",
+      "duration": "01:20",
+      "durationSeconds": 80,
+      "pubdate": 1797678000,
+      "cover": "https://i1.hdslb.com/bfs/archive/300cb36309082941b938bf2215046621ff0289ea.png",
+      "url": "https://www.bilibili.com/video/BV1eKUhzJEpX/",
+      "embedUrl": "https://player.bilibili.com/player.html?isOutside=true&bvid=BV1eKUhzJEpX&page=1&autoplay=0&danmaku=0",
+      "albumTitle": "河狸",
+      "albumUrl": "https://space.bilibili.com/1076334100/lists/9833031?type=season"
+    },
+    {
+      "bvid": "BV1YuUhz7Er2",
+      "title": "河狸插件 × 火山方舟｜API 配置全流程：注册、开通模型、申请 Key 一次讲清",
+      "duration": "03:17",
+      "durationSeconds": 197,
+      "pubdate": 1797764400,
+      "cover": "https://i0.hdslb.com/bfs/archive/96fa17ff1982e6344557f40da7587988dbaeebb9.png",
+      "url": "https://www.bilibili.com/video/BV1YuUhz7Er2/",
+      "embedUrl": "https://player.bilibili.com/player.html?isOutside=true&bvid=BV1YuUhz7Er2&page=1&autoplay=0&danmaku=0",
+      "albumTitle": "河狸",
+      "albumUrl": "https://space.bilibili.com/1076334100/lists/9833031?type=season"
+    }
+  ]
+}

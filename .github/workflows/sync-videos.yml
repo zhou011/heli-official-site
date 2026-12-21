@@ -1,0 +1,37 @@
+name: Sync Bilibili videos
+
+on:
+  schedule:
+    # 每天北京时间 09:00 同步一次 B 站合集；有新视频时提交并触发 EdgeOne 重建
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.11.0'
+
+      - name: Sync videos from Bilibili
+        run: node scripts/sync-bilibili-videos.mjs
+
+      - name: Commit changes if any
+        run: |
+          if git diff --quiet -- public/videos.json; then
+            echo "No video changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/videos.json
+          git commit -m "chore: 同步 B 站合集视频列表"
+          git push
