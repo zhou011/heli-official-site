@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#fffaf7" />
     <meta
       name="description"
-      content="河狸使用说明：安装与 API 配置、图片创作的图生图与文生图、文案创作的提取与插入、评论助手、编辑提示词，以及常见问题排查。"
+      content="河狸使用说明：安装与 API 配置、图片创作的图生图与文生图、文案创作的提取与插入、评论助手、编辑提示词、视频教程，以及常见问题排查。"
     />
     <meta name="keywords" content="河狸使用说明,小红书工具教程,Chrome 扩展安装,AI 图片生成,文案创作" />
     <meta property="og:type" content="article" />
@@ -88,6 +88,7 @@
             <a href="#image">图片创作</a>
             <a href="#copy">文案创作</a>
             <a href="#comment">评论助手</a>
+            <a href="#videos">视频教程</a>
             <a href="#faq">遇到问题</a>
           </div>
         </div>
@@ -112,7 +113,8 @@
                 <li class="toc-sub"><a href="#copy-output">结果与插入</a></li>
                 <li><a href="#comment">04 · 评论助手</a></li>
                 <li><a href="#prompts">05 · 编辑提示词</a></li>
-                <li><a href="#faq">06 · 常见问题</a></li>
+                <li><a href="#videos">06 · 视频教程</a></li>
+                <li><a href="#faq">07 · 常见问题</a></li>
               </ol>
             </nav>
             <div class="guide-toc-foot">
@@ -609,9 +611,63 @@
             </section>
 
             <!-- ============ 06 ============ -->
-            <section class="guide-section" id="faq">
+            <section class="guide-section" id="videos">
               <div class="guide-section-head">
                 <span class="guide-section-num">06</span>
+                <h2>视频教程</h2>
+              </div>
+              <p class="guide-section-intro">
+                安装、配置、出图出文的操作演示都放在 B 站合集「河狸」里，后续新功能也会陆续更新到同一个专辑。
+              </p>
+
+              <div class="video-grid">
+                <article class="video-card">
+                  <div class="video-frame">
+                    <iframe
+                      src="https://player.bilibili.com/player.html?isOutside=true&amp;bvid=BV1eKUhzJEpX&amp;page=1&amp;autoplay=0&amp;danmaku=0"
+                      title="河狸 2.0 安装教程｜从下载解压到加载扩展，Chrome 插件 8 步装好"
+                      loading="lazy"
+                      allowfullscreen
+                      referrerpolicy="no-referrer"
+                    ></iframe>
+                  </div>
+                  <div class="video-meta">
+                    <strong>河狸 2.0 安装教程</strong>
+                    <span>从下载解压到加载扩展，Chrome 插件 8 步装好 · 01:20</span>
+                    <a href="https://www.bilibili.com/video/BV1eKUhzJEpX/" target="_blank" rel="noopener noreferrer">在 B 站打开</a>
+                  </div>
+                </article>
+
+                <article class="video-card">
+                  <div class="video-frame">
+                    <iframe
+                      src="https://player.bilibili.com/player.html?isOutside=true&amp;bvid=BV1YuUhz7Er2&amp;page=1&amp;autoplay=0&amp;danmaku=0"
+                      title="河狸插件 × 火山方舟｜API 配置全流程：注册、开通模型、申请 Key 一次讲清"
+                      loading="lazy"
+                      allowfullscreen
+                      referrerpolicy="no-referrer"
+                    ></iframe>
+                  </div>
+                  <div class="video-meta">
+                    <strong>河狸插件 × 火山方舟：API 配置全流程</strong>
+                    <span>注册、开通模型、申请 Key 一次讲清 · 03:17</span>
+                    <a href="https://www.bilibili.com/video/BV1YuUhz7Er2/" target="_blank" rel="noopener noreferrer">在 B 站打开</a>
+                  </div>
+                </article>
+              </div>
+
+              <div class="callout is-quiet">
+                <span class="callout-icon">🎬</span>
+                <div class="callout-body">
+                  <p>如果视频加载较慢或无法播放，可直接前往 B 站合集：<a href="https://space.bilibili.com/1076334100/lists/9833031?type=season" target="_blank" rel="noopener noreferrer">包子AI实验室 · 合集「河狸」</a>。</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- ============ 07 ============ -->
+            <section class="guide-section" id="faq">
+              <div class="guide-section-head">
+                <span class="guide-section-num">07</span>
                 <h2>常见问题</h2>
               </div>
               <p class="guide-section-intro">
@@ -733,9 +789,20 @@
         </button>
         <span class="section-kicker">GET HELI</span>
         <h2 id="get-modal-title">扫码获取河狸</h2>
-        <p class="get-modal-hint" data-wechat-hint>微信扫码，添加后获取河狸</p>
-        <div class="get-qr">
-          <img data-qrcode-image src="/qrcode.png" width="220" height="220" alt="河狸企业微信二维码，扫码添加" />
+        <p class="get-modal-hint" data-wechat-hint>扫码添加企业微信，或前往 B 站商品页购买</p>
+        <div class="get-qr-grid">
+          <figure class="get-qr-card" data-wechat-card>
+            <div class="get-qr">
+              <img data-qrcode-image src="/qrcode.png" width="180" height="180" alt="河狸企业微信二维码，扫码添加" />
+            </div>
+            <figcaption class="get-qr-caption" data-wechat-caption>加入企业微信购买</figcaption>
+          </figure>
+          <figure class="get-qr-card" data-bilibili-card>
+            <div class="get-qr">
+              <img data-bilibili-qrcode-image src="/download-qrcode.png" width="180" height="180" alt="河狸 B 站商品页二维码，扫码购买" />
+            </div>
+            <figcaption class="get-qr-caption" data-bilibili-caption>B 站扫码购买</figcaption>
+          </figure>
         </div>
         <p class="get-qr-note" data-qrcode-note hidden>当前为占位二维码，正式上线前请替换为真实微信二维码。</p>
         <a class="button button-block get-purchase-link" data-purchase-link href="#" target="_blank" rel="noopener noreferrer" hidden>前往购买页<svg class="icon"><use href="#i-arrow" /></svg></a>
