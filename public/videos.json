@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T07:35:08.440Z",
+  "updatedAt": "2026-12-22T07:07:44.289Z",
   "albums": [
     {
       "title": "河狸",
@@ -31,6 +31,18 @@
       "cover": "https://i0.hdslb.com/bfs/archive/96fa17ff1982e6344557f40da7587988dbaeebb9.png",
       "url": "https://www.bilibili.com/video/BV1YuUhz7Er2/",
       "embedUrl": "https://player.bilibili.com/player.html?isOutside=true&bvid=BV1YuUhz7Er2&page=1&autoplay=0&danmaku=0",
+      "albumTitle": "河狸",
+      "albumUrl": "https://space.bilibili.com/1076334100/lists/9833031?type=season"
+    },
+    {
+      "bvid": "BV1YuUhz7Etx",
+      "title": "河狸 2.0 更新了什么？一条视频讲清 6 个变化：图库下线、图生图 + 文生图",
+      "duration": "02:00",
+      "durationSeconds": 120,
+      "pubdate": 1797850800,
+      "cover": "https://i0.hdslb.com/bfs/archive/53de8b8f160560f940cdcae080cbbbcd5e575b4c.png",
+      "url": "https://www.bilibili.com/video/BV1YuUhz7Etx/",
+      "embedUrl": "https://player.bilibili.com/player.html?isOutside=true&bvid=BV1YuUhz7Etx&page=1&autoplay=0&danmaku=0",
       "albumTitle": "河狸",
       "albumUrl": "https://space.bilibili.com/1076334100/lists/9833031?type=season"
     }
