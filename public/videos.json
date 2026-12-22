@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T07:07:44.289Z",
+  "updatedAt": "2026-12-22T14:41:45.849Z",
   "albums": [
     {
       "title": "河狸",
@@ -43,6 +43,18 @@
       "cover": "https://i0.hdslb.com/bfs/archive/53de8b8f160560f940cdcae080cbbbcd5e575b4c.png",
       "url": "https://www.bilibili.com/video/BV1YuUhz7Etx/",
       "embedUrl": "https://player.bilibili.com/player.html?isOutside=true&bvid=BV1YuUhz7Etx&page=1&autoplay=0&danmaku=0",
+      "albumTitle": "河狸",
+      "albumUrl": "https://space.bilibili.com/1076334100/lists/9833031?type=season"
+    },
+    {
+      "bvid": "BV19uUhz7EJp",
+      "title": "用河狸 2.0 给模特一键换装｜图生图实战：京东找衣服 + 小红书找模特",
+      "duration": "01:45",
+      "durationSeconds": 105,
+      "pubdate": 1797937200,
+      "cover": "https://i2.hdslb.com/bfs/archive/5bb2b0fd8932846616072b7271432510a3c2b6d9.png",
+      "url": "https://www.bilibili.com/video/BV19uUhz7EJp/",
+      "embedUrl": "https://player.bilibili.com/player.html?isOutside=true&bvid=BV19uUhz7EJp&page=1&autoplay=0&danmaku=0",
       "albumTitle": "河狸",
       "albumUrl": "https://space.bilibili.com/1076334100/lists/9833031?type=season"
     }

@@ -1,6 +1,7 @@
 import './styles.css';
 import './guide.css';
 import './main.js';
+import { initVideoList } from './video-list.js';
 
 // 目录高亮：按滚动位置标出当前条目，子项命中时同时点亮所属章节
 const tocLinks = [...document.querySelectorAll('.guide-toc a')];
@@ -91,57 +92,6 @@ document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape') closeZoom();
 });
 
-// 视频教程：读取构建时同步的 B 站合集列表；失败时保留 HTML 里的静态卡片
-const videoGrid = document.querySelector('[data-video-grid]');
-if (videoGrid) {
-  fetch('/videos.json', { cache: 'no-store' })
-    .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
-    .then((data) => {
-      const videos = Array.isArray(data?.videos) ? data.videos : [];
-      if (videos.length === 0) return;
 
-      const fragment = document.createDocumentFragment();
-      for (const video of videos) {
-        if (!video?.bvid || !video?.embedUrl) continue;
-        const card = document.createElement('article');
-        card.className = 'video-card';
-
-        const frame = document.createElement('div');
-        frame.className = 'video-frame';
-        const iframe = document.createElement('iframe');
-        iframe.src = video.embedUrl;
-        iframe.title = video.title || '河狸视频教程';
-        iframe.loading = 'lazy';
-        iframe.allowFullscreen = true;
-        frame.append(iframe);
-
-        const meta = document.createElement('div');
-        meta.className = 'video-meta';
-        const strong = document.createElement('strong');
-        strong.textContent = video.title || '';
-        const span = document.createElement('span');
-        span.textContent = video.albumTitle
-          ? `${video.albumTitle} · ${video.duration || ''}`
-          : video.duration || '';
-        const link = document.createElement('a');
-        link.href = video.url || `https://www.bilibili.com/video/${video.bvid}/`;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        link.textContent = '在 B 站打开';
-        meta.append(strong, span, link);
-
-        card.append(frame, meta);
-        fragment.append(card);
-      }
-      if (fragment.childNodes.length > 0) {
-        videoGrid.replaceChildren(fragment);
-      }
-
-      const album = Array.isArray(data?.albums) ? data.albums[0] : null;
-      const albumLink = document.querySelector('[data-album-link]');
-      if (album?.url && albumLink) albumLink.href = album.url;
-    })
-    .catch(() => {
-      // 静默失败，保留静态内容
-    });
-}
+// 视频教程列表（动态读取 /videos.json，失败时保留静态卡片）
+initVideoList(document.querySelector('[data-video-grid]'));

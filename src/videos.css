@@ -1,0 +1,21 @@
+/* 视频教程一级栏目页 */
+.videos-hero { padding-bottom: 46px; }
+.videos-body { padding: 46px 0 90px; background: white; }
+.videos-wrap { max-width: 1040px; }
+.videos-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 28px; }
+.videos-head .section-kicker { margin-bottom: 10px; }
+.videos-head h2 { margin: 0; font-size: clamp(26px, 3vw, 34px); line-height: 1.2; letter-spacing: -0.045em; }
+.videos-album-link { display: inline-flex; align-items: center; gap: 7px; color: var(--brand); font-size: 13px; font-weight: 700; }
+.videos-album-link .icon { width: 15px; height: 15px; }
+.videos-album-link:hover { text-decoration: underline; }
+.videos-grid { margin-top: 0; gap: 22px; }
+.videos-body .callout { margin-top: 24px; }
+.videos-body .guide-next { margin-top: 46px; }
+.videos-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.button-secondary { border-color: var(--line); background: white; color: var(--ink); }
+
+@media (max-width: 560px) {
+  .videos-body { padding: 34px 0 64px; }
+  .videos-actions { width: 100%; }
+  .videos-actions .button { flex: 1 1 100%; }
+}

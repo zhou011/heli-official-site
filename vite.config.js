@@ -37,10 +37,11 @@ export default defineConfig({
     outDir: 'dist',
     emptyOutDir: true,
     rollupOptions: {
-      // 多入口：首页 + 使用说明页
+      // 多入口：首页 + 使用说明 + 视频教程
       input: {
         main: resolve(root, 'index.html'),
         guide: resolve(root, 'guide.html'),
+        videos: resolve(root, 'videos.html'),
       },
     },
   },
