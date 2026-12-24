@@ -1,17 +1,8 @@
 import './styles.css';
-import { formatPrice, getSiteConfig } from './config.js';
+import { getSiteConfig } from './config.js';
 
 const config = getSiteConfig(import.meta.env);
 
-for (const element of document.querySelectorAll('[data-price-original]')) {
-  element.textContent = formatPrice(config.originalPrice);
-}
-for (const element of document.querySelectorAll('[data-price-current]')) {
-  element.textContent = formatPrice(config.currentPrice);
-}
-for (const element of document.querySelectorAll('[data-price-badge]')) {
-  element.textContent = config.priceBadge;
-}
 for (const element of document.querySelectorAll('[data-wechat-hint]')) {
   element.textContent = config.wechatHint;
 }
@@ -50,10 +41,6 @@ for (const element of document.querySelectorAll('[data-purchase-link]')) {
 }
 for (const element of document.querySelectorAll('[data-current-year]')) {
   element.textContent = String(new Date().getFullYear());
-}
-
-if (config.originalPrice < config.currentPrice) {
-  console.warn('[河狸官网] 当前配置的原价低于现价，请检查价格环境变量。');
 }
 
 const header = document.querySelector('[data-header]');
