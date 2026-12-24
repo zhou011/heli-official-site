@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T14:41:45.849Z",
+  "updatedAt": "2026-12-24T06:52:26.314Z",
   "albums": [
     {
       "title": "河狸",
@@ -55,6 +55,18 @@
       "cover": "https://i2.hdslb.com/bfs/archive/5bb2b0fd8932846616072b7271432510a3c2b6d9.png",
       "url": "https://www.bilibili.com/video/BV19uUhz7EJp/",
       "embedUrl": "https://player.bilibili.com/player.html?isOutside=true&bvid=BV19uUhz7EJp&page=1&autoplay=0&danmaku=0",
+      "albumTitle": "河狸",
+      "albumUrl": "https://space.bilibili.com/1076334100/lists/9833031?type=season"
+    },
+    {
+      "bvid": "BV1YuUhz7Ers",
+      "title": "河狸 2.0 评论助手｜AI 自动写小红书评论，三种风格一键生成发送",
+      "duration": "01:00",
+      "durationSeconds": 60,
+      "pubdate": 1798023600,
+      "cover": "https://i0.hdslb.com/bfs/archive/f685d9be85fff9a31c4b71322cebf7c4747b4b66.png",
+      "url": "https://www.bilibili.com/video/BV1YuUhz7Ers/",
+      "embedUrl": "https://player.bilibili.com/player.html?isOutside=true&bvid=BV1YuUhz7Ers&page=1&autoplay=0&danmaku=0",
       "albumTitle": "河狸",
       "albumUrl": "https://space.bilibili.com/1076334100/lists/9833031?type=season"
     }
